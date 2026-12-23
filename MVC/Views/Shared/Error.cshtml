@@ -1,0 +1,43 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Service Notice";
+}
+
+<section class="container-editorial py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="rn-ticket-card p-4 p-md-5 text-center">
+                <div class="mb-3">
+                    <span class="rn-brand-badge mx-auto" style="width: 56px; height: 56px; font-size: 1.6rem;">
+                        <i class="bi bi-sign-turn-right" aria-hidden="true"></i>
+                    </span>
+                </div>
+                <span class="rn-badge rn-badge-warning align-self-center mb-2">Temporary Detour</span>
+                <h1 class="h3 mb-2">This page could not be displayed right now.</h1>
+                <p class="text-muted-ink small mb-4">
+                    The request could not be completed at this moment because of a temporary service interruption or an outdated link. Please return to the RideNow storefront or browse our Gujarat fleet catalog.
+                </p>
+
+                @if (Model != null && Model.ShowRequestId)
+                {
+                    <div class="rn-spec-chip mb-4 font-monospace">
+                        Reference ID: @Model.RequestId
+                    </div>
+                }
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="/Home/Index" class="btn-rn-primary" id="lnkErrorGoHome">
+                        <i class="bi bi-house" aria-hidden="true"></i>
+                        <span>Return to Home</span>
+                    </a>
+                    <a href="/Catalog/Index" class="btn-rn-outline" id="lnkErrorGoCatalog">
+                        <i class="bi bi-car-front" aria-hidden="true"></i>
+                        <span>Browse Fleet Catalog</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

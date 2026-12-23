@@ -1,0 +1,95 @@
+@keyframes shimmerSlide {
+    0% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 0.88;
+    }
+    100% {
+        opacity: 0.45;
+    }
+}
+
+@keyframes roadDashMove {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-28px);
+    }
+}
+
+@keyframes pulseBeacon {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.18);
+        opacity: 0.45;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+}
+
+.skeleton-box {
+    background-color: var(--color-paper-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    animation: shimmerSlide 1.5s ease-in-out infinite;
+}
+
+.road-line-divider {
+    position: relative;
+    height: 4px;
+    width: 100%;
+    overflow: hidden;
+    margin: var(--space-5) 0;
+}
+
+.road-line-divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 56px);
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--color-border) 0px,
+        var(--color-border) 16px,
+        transparent 16px,
+        transparent 28px
+    );
+    animation: roadDashMove 1.4s linear infinite;
+}
+
+.hover-lift {
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-key-lg);
+}
+
+.marker-pulse {
+    animation: pulseBeacon 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hover-lift:hover {
+        transform: none !important;
+    }
+}

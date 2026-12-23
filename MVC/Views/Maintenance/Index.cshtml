@@ -1,0 +1,174 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Preventative Maintenance, Due Alerts & Workshop Jobs";
+}
+
+<section aria-labelledby="lblMaintenanceHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="rn-badge rn-badge-primary mb-2">
+                <i class="bi bi-tools" aria-hidden="true"></i> Preventative Fleet Health
+            </span>
+            <h1 class="h2 mb-0" id="lblMaintenanceHeading">Preventative Maintenance, Due Alerts &amp; Service Jobs</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btnRefreshMaintenance" class="btn-rn-outline">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                <span>Refresh schedules</span>
+            </button>
+            <button type="button" id="btnOpenScheduleJob" class="btn-rn-primary">
+                <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                <span>Schedule workshop job</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="rn-kpi-grid mb-4">
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Vehicles Approaching / Due</span>
+                <i class="bi bi-exclamation-triangle-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiDueCount">0</div>
+            <span class="rn-badge rn-badge-warning">Automated Threshold View</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Scheduled / In-Workshop Jobs</span>
+                <i class="bi bi-wrench-adjustable-circle-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiActiveJobs">0</div>
+            <span class="rn-badge rn-badge-primary">Blocked from Booking</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Category Maintenance Plans</span>
+                <i class="bi bi-clipboard2-pulse-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiPlanCount">5</div>
+            <span class="rn-spec-chip">Mileage &amp; Day Intervals</span>
+        </div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h2 class="h5 fw-bold mb-0">1. Automated Due &amp; Approaching Service Alerts</h2>
+                <p class="small text-muted-ink mb-0">Vehicles at 90%+ of their category mileage or day interval since last service.</p>
+            </div>
+            <span class="rn-badge rn-badge-accent">Proactive Uptime Guard</span>
+        </div>
+        <div id="dgridMaintenanceDue"></div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4 mb-4">
+        <div class="row g-2 align-items-center justify-content-between mb-3">
+            <div class="col-12 col-sm-7">
+                <h2 class="h5 fw-bold mb-0">2. Scheduled &amp; Completed Workshop Service Jobs</h2>
+            </div>
+            <div class="col-12 col-sm-5 col-lg-3">
+                <label for="cmbJobStatusFilter" class="visually-hidden">Filter workshop jobs by status</label>
+                <input id="cmbJobStatusFilter" class="w-100" />
+            </div>
+        </div>
+        <div id="dgridMaintenanceJobs"></div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h2 class="h5 fw-bold mb-0">3. Category Preventative Maintenance Plans</h2>
+            <span class="rn-spec-chip">Standard Checklists</span>
+        </div>
+        <div id="dgridMaintenancePlans"></div>
+    </div>
+
+    <div id="wndScheduleJob" class="d-none">
+        <div id="lblScheduleJobAlert" class="alert alert-danger d-none" role="alert"></div>
+        <form id="frmScheduleJob" novalidate="novalidate">
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="cmbJobVehicle" class="rn-form-label">Select fleet vehicle</label>
+                    <input id="cmbJobVehicle" class="w-100" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="cmbJobPlan" class="rn-form-label">Maintenance plan (optional)</label>
+                    <input id="cmbJobPlan" class="w-100" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="cmbJobType" class="rn-form-label">Service type</label>
+                    <input id="cmbJobType" class="w-100" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="txtJobScheduledDate" class="rn-form-label">Scheduled service date</label>
+                    <input type="text" id="txtJobScheduledDate" class="rn-form-control w-100" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="txtWorkshopName" class="rn-form-label">Authorized workshop name</label>
+                    <input type="text"
+                           id="txtWorkshopName"
+                           name="txtWorkshopName"
+                           class="rn-form-control"
+                           placeholder="Surat Vesu Authorized Service Bay"
+                           value="Surat Vesu Authorized Service Bay"
+                           maxlength="120"
+                           required="required" />
+                </div>
+
+                <div class="col-12">
+                    <label for="txtJobDescription" class="rn-form-label">Work order &amp; inspection instructions</label>
+                    <textarea id="txtJobDescription"
+                              name="txtJobDescription"
+                              rows="3"
+                              class="rn-form-control"
+                              placeholder="Synthetic oil change, brake pad thickness inspection, and OBD scan..."
+                              maxlength="300"
+                              required="required"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <button type="button" id="btnCancelScheduleModal" class="btn-rn-outline">Cancel</button>
+                <button type="button" id="btnConfirmScheduleJob" class="btn-rn-primary">
+                    <i class="bi bi-wrench" aria-hidden="true"></i>
+                    <span>Schedule &amp; block vehicle</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="wndCompleteJob" class="d-none">
+        <div id="lblCompleteJobAlert" class="alert alert-danger d-none" role="alert"></div>
+        <form id="frmCompleteJob" novalidate="novalidate">
+            <input type="hidden" id="txtCompleteJobId" value="0" />
+            <div class="mb-3">
+                <label for="txtCompleteVehicleReadonly" class="rn-form-label">Vehicle</label>
+                <input type="text" id="txtCompleteVehicleReadonly" class="rn-form-control" readonly="readonly" disabled="disabled" />
+            </div>
+            <div class="mb-3">
+                <label for="txtCompleteOdometer" class="rn-form-label">Verified odometer at service completion (km)</label>
+                <input type="number" id="txtCompleteOdometer" name="txtCompleteOdometer" class="rn-form-control" min="0" max="1000000" required="required" />
+            </div>
+            <div class="mb-3">
+                <label for="txtCompleteActualCost" class="rn-form-label">Actual workshop invoice cost (INR)</label>
+                <input type="number" step="50" id="txtCompleteActualCost" name="txtCompleteActualCost" class="rn-form-control" min="0" max="1000000" required="required" />
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <button type="button" id="btnCancelCompleteModal" class="btn-rn-outline">Cancel</button>
+                <button type="button" id="btnConfirmCompleteJob" class="btn-rn-primary">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Complete job &amp; restore vehicle</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/MaintenancePage.js" defer="defer"></script>
+}

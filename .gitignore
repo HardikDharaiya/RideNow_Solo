@@ -1,0 +1,59 @@
+## .NET Build & IDE Artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## User Secrets & Environment Files (NEVER COMMIT SECRETS)
+.env
+AI/.env
+*.pfx
+*.key
+*.pem
+secrets.json
+
+## Python Virtual Environment & Cache
+AI/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+## Runtime Uploads & Generated Seed CSVs / Backups
+API/wwwroot/uploads/*
+!API/wwwroot/uploads/.gitkeep
+DB/*.dump
+DB/*.sql.bak
+DB/t_demandhistory.csv
+DB/t_booking_history.csv
+DB/t_payment_history.csv
+
+## Internal Prompt & Chat Workflow Artifacts
+System_instruction.md
+response.md
+memory.md
+
+## OS Junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+MVC/wwwroot/lib/kendo/

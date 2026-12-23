@@ -1,0 +1,87 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Revenue, Fleet Utilization & Operating Cost Reports";
+}
+
+<section aria-labelledby="lblReportsHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <span class="rn-badge rn-badge-secondary mb-1">
+                <i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i> PostgreSQL OLAP Analytics (ROLLUP &bull; CUBE &bull; GROUPING SETS)
+            </span>
+            <h1 class="h2 mb-0" id="lblReportsHeading">Revenue, Fleet Utilization &amp; Operating Cost Reports</h1>
+        </div>
+        <a href="/Dashboard/Index" class="btn-rn-outline" id="lnkBackToDashboard">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i>
+            <span>KPI Dashboard</span>
+        </a>
+    </div>
+
+    <div id="lblReportAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+    <div class="rn-card p-3 p-md-4 mb-3">
+        <div class="row g-2 g-md-3 align-items-end">
+            <div class="col-6 col-lg-3">
+                <label for="txtReportStartDate" class="rn-form-label" id="lblReportStartDate">Start date</label>
+                <input id="txtReportStartDate" class="w-100" />
+            </div>
+            <div class="col-6 col-lg-3">
+                <label for="txtReportEndDate" class="rn-form-label" id="lblReportEndDate">End date</label>
+                <input id="txtReportEndDate" class="w-100" />
+            </div>
+            <div class="col-12 col-sm-4 col-lg-2 d-grid">
+                <button type="button" id="btnRunReports" class="btn-rn-accent w-100">
+                    <i class="bi bi-funnel" aria-hidden="true"></i>
+                    <span>Apply dates</span>
+                </button>
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2">
+                <label for="cmbCsvReportType" class="rn-form-label" id="lblCsvType">CSV dataset</label>
+                <input id="cmbCsvReportType" class="w-100" />
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2 d-grid">
+                <button type="button" id="btnExportCsv" class="btn-rn-primary w-100">
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    <span id="lblBtnExportCsv">Export CSV</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+                <h2 class="h5 fw-bold mb-0">1. Hierarchical Revenue Report (GROUP BY ROLLUP)</h2>
+                <p class="small text-muted-ink mb-0">Category and monthly net revenue, GST collected, and discounts with automatic category and grand subtotals.</p>
+            </div>
+            <span class="rn-spec-chip">ROLLUP Subtotals</span>
+        </div>
+        <div id="dgridRevenueReport"></div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+                <h2 class="h5 fw-bold mb-0">2. Cross-Dimensional Gujarat Fleet Utilization (GROUP BY CUBE)</h2>
+                <p class="small text-muted-ink mb-0">City-by-category vehicle count, completed bookings, rented hours, and net revenue.</p>
+            </div>
+            <span class="rn-spec-chip">CUBE Matrix</span>
+        </div>
+        <div id="dgridUtilizationReport"></div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+                <h2 class="h5 fw-bold mb-0">3. Operating &amp; Maintenance Cost Breakdown (GROUP BY GROUPING SETS)</h2>
+                <p class="small text-muted-ink mb-0">Workshop service costs aggregated by vehicle category and service job type.</p>
+            </div>
+            <span class="rn-spec-chip">GROUPING SETS</span>
+        </div>
+        <div id="dgridOperatingCostReport"></div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/ReportPage.js" defer="defer"></script>
+}

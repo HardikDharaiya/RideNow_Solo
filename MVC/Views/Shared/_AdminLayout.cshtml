@@ -1,0 +1,171 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    var cspNonce = Context.Items["CspNonce"]?.ToString() ?? string.Empty;
+    var apiBaseUrl = Configuration["ApiSettings:BaseUrl"] ?? "https://localhost:7101";
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Fleet Operations Console";
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle - RideNow Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/kendo/styles/kendo.default-v2.min.css" />
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="~/lib/sweetalert2/sweetalert2.min.css" />
+    <link rel="stylesheet" href="~/css/Tokens.css" />
+    <link rel="stylesheet" href="~/css/Base.css" />
+    <link rel="stylesheet" href="~/css/Components.css" />
+    <link rel="stylesheet" href="~/css/KendoOverrides.css" />
+    <link rel="stylesheet" href="~/css/Animations.css" />
+    <link rel="stylesheet" href="~/css/Pages.css" />
+    <link rel="stylesheet" href="~/css/Responsive.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    <a href="#adminMainContent" class="skip-link" id="lnkAdminSkipToMain">Skip to main content</a>
+    <span id="kendoToastHost" class="d-none"></span>
+
+    <div id="pnlAdminBackdrop" class="rn-drawer-backdrop" aria-hidden="true"></div>
+
+    <header class="rn-navbar" role="banner">
+        <div class="container-fluid px-3 px-lg-4">
+            <div class="d-flex flex-nowrap align-items-center justify-content-between gap-2 py-2">
+                <div class="d-flex align-items-center gap-2 gap-lg-3 min-w-0">
+                    <button type="button"
+                            class="btn-rn-outline d-lg-none px-2 py-1"
+                            id="btnAdminSidebarToggle"
+                            aria-expanded="false"
+                            aria-controls="pnlAdminSidebar"
+                            aria-label="Open administration menu">
+                        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+                    </button>
+
+                    <a href="/Dashboard/Index" class="rn-brand-mark" id="lnkAdminBrand">
+                        <span class="rn-brand-badge"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+                        <span>RideNow <small class="fs-6 fw-normal text-muted-ink d-none d-sm-inline">Admin</small></span>
+                    </a>
+
+                    <a href="/Catalog/Index" class="rn-nav-link d-none d-lg-inline-flex" id="lnkAdminSwitchCustomer">
+                        <i class="bi bi-arrow-up-right-square" aria-hidden="true"></i><span>Customer Storefront</span>
+                    </a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <button type="button" class="btn-rn-outline px-2 py-1" id="btnThemeToggle"
+                            aria-label="Toggle color theme">
+                        <i class="bi bi-moon-stars" id="icoThemeToggle" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="lstUserActions" class="d-flex align-items-center gap-2">
+                        <a href="/Notification/Index" class="btn-rn-outline position-relative px-2 py-1"
+                           id="btnNotificationBell" aria-label="View notifications">
+                            <i class="bi bi-bell" aria-hidden="true"></i>
+                            <span id="lblUnreadCount"
+                                  class="rn-badge rn-badge-danger position-absolute top-0 start-100 translate-middle d-none"
+                                  aria-live="polite">0</span>
+                        </a>
+
+                        <a href="/Profile/Index" class="rn-nav-link d-flex align-items-center gap-2 px-2" id="lnkNavProfile">
+                            <img id="imgNavbarAvatar" src="/assets/vehicles/placeholder-car.svg" alt="Admin avatar"
+                                 class="rn-avatar-sm d-none" width="34" height="34" />
+                            <i id="icoNavbarAvatarFallback" class="bi bi-person-badge fs-5" aria-hidden="true"></i>
+                            <span id="lblNavbarUserName" class="fw-semibold d-none d-md-inline">Administrator</span>
+                            <span id="lblNavbarUserRole" class="rn-badge rn-badge-primary d-none d-xl-inline-flex">Admin</span>
+                        </a>
+
+                        <button type="button" class="btn-rn-outline px-2 px-sm-3 btn-rn-logout-trigger" id="btnLogout" aria-label="Sign out">
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span
+                            class="d-none d-md-inline">Sign out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="rn-admin-wrapper">
+        <aside id="pnlAdminSidebar" class="rn-admin-sidebar" aria-label="Fleet administration menu">
+            <div class="rn-admin-sidebar-mobile-header">
+                <span class="rn-brand-mark">
+                    <span class="rn-brand-badge"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+                    <span>Fleet Admin</span>
+                </span>
+                <button type="button" class="btn-rn-outline px-2 py-1" id="btnCloseAdminSidebar" aria-label="Close administration menu">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="rn-sidebar-section-title">Executive Overview</div>
+            <a href="/Dashboard/Index" class="rn-nav-link" id="lnkSideDashboard">
+                <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>KPI Dashboard</span>
+            </a>
+            <a href="/Ai/Index" class="rn-nav-link" id="lnkSideAiConsole">
+                <i class="bi bi-cpu" aria-hidden="true"></i><span>AI Pricing &amp; Forecast</span>
+            </a>
+
+            <div class="rn-sidebar-section-title">Fleet Operations</div>
+            <a href="/Inventory/Index" class="rn-nav-link" id="lnkSideInventory">
+                <i class="bi bi-car-front" aria-hidden="true"></i><span>Vehicle Inventory</span>
+            </a>
+            <a href="/ManageBooking/Index" class="rn-nav-link" id="lnkSideBookings">
+                <i class="bi bi-journal-check" aria-hidden="true"></i><span>Booking Management</span>
+            </a>
+            <a href="/Fleet/Index" class="rn-nav-link" id="lnkSideFleetMap">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i><span>Live Fleet GPS Map</span>
+            </a>
+            <a href="/Maintenance/Index" class="rn-nav-link" id="lnkSideMaintenance">
+                <i class="bi bi-tools" aria-hidden="true"></i><span>Maintenance &amp; Alerts</span>
+            </a>
+            <a href="/Inspection/Index" class="rn-nav-link" id="lnkSideInspection">
+                <i class="bi bi-clipboard2-check" aria-hidden="true"></i><span>Damage &amp; Inspections</span>
+            </a>
+
+            <div class="rn-sidebar-section-title">Governance &amp; Analytics</div>
+            <a href="/Pricing/Index" class="rn-nav-link" id="lnkSidePricing">
+                <i class="bi bi-tags" aria-hidden="true"></i><span>Rates, Rules &amp; Policies</span>
+            </a>
+            <a href="/Report/Index" class="rn-nav-link" id="lnkSideReports">
+                <i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Reports &amp; CSV Export</span>
+            </a>
+            <a href="/Notification/Index" class="rn-nav-link" id="lnkSideNotifications">
+                <i class="bi bi-bell" aria-hidden="true"></i><span>Notification Center</span>
+            </a>
+            <a href="/Catalog/Index" class="rn-nav-link d-lg-none" id="lnkSideCustomerStorefront">
+                <i class="bi bi-arrow-up-right-square" aria-hidden="true"></i><span>Customer Storefront</span>
+            </a>
+        </aside>
+
+        <main id="adminMainContent" role="main" class="rn-admin-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script nonce="@cspNonce">
+        window.RideNowConfig = {
+            apiBaseUrl: "@apiBaseUrl"
+        };
+    </script>
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation/additional-methods.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/kendo/js/kendo.all.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="~/lib/gsap/gsap.min.js"></script>
+    <script src="~/lib/gsap/ScrollTrigger.min.js"></script>
+    <script src="~/lib/countup/countUp.umd.js"></script>
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script src="~/js/Messages.js"></script>
+    <script src="~/js/ApiClient.js"></script>
+    <script src="~/js/Common.js"></script>
+    <script src="~/js/Animations.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

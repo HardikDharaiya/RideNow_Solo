@@ -1,0 +1,159 @@
+@font-face {
+    font-family: 'Fraunces';
+    src: url('/fonts/Fraunces-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/Manrope-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/Manrope-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.rn-drawer-open {
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: var(--text-hero);
+}
+
+h2 {
+    font-size: var(--text-2xl);
+}
+
+h3 {
+    font-size: var(--text-xl);
+}
+
+h4 {
+    font-size: var(--text-lg);
+}
+
+p {
+    margin-top: 0;
+    color: var(--color-ink);
+}
+
+.text-muted-ink {
+    color: var(--color-ink-2) !important;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-sm);
+    z-index: 9999;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 12px;
+    color: var(--color-on-primary);
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+label.error,
+span.field-validation-error,
+.validation-error-inline {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-danger);
+}
+
+input.error,
+select.error,
+textarea.error {
+    border-color: var(--color-danger) !important;
+}
+
+.container-editorial {
+    width: 100%;
+    max-width: 1360px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+    .container-editorial {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}

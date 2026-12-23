@@ -1,0 +1,304 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 640 360"
+     width="640"
+     height="360"
+     role="img"
+     aria-label="RideNow detailed green vehicle fleet placeholder">
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0EDDF"/>
+      <stop offset="100%" stop-color="#DED8BF"/>
+    </linearGradient>
+
+    <linearGradient id="vehiclePaint" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#47765E"/>
+      <stop offset="48%" stop-color="#2F5A47"/>
+      <stop offset="100%" stop-color="#1F4435"/>
+    </linearGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F3E7"/>
+      <stop offset="100%" stop-color="#C9D0BD"/>
+    </linearGradient>
+
+    <linearGradient id="tire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#344139"/>
+      <stop offset="100%" stop-color="#151F19"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7B65B"/>
+      <stop offset="100%" stop-color="#A77925"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <pattern id="roadTexture" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="0.8" fill="#A8A58E" opacity="0.2"/>
+      <circle cx="17" cy="16" r="0.7" fill="#A8A58E" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="360" fill="url(#background)"/>
+
+  <rect x="16" y="16" width="608" height="328" rx="14"
+        fill="#EFEBDC" stroke="#CFC8AA" stroke-width="2"/>
+
+  <!-- Subtle landscape -->
+  <circle cx="524" cy="83" r="27" fill="#D6C58C" opacity="0.38"/>
+  <circle cx="524" cy="83" r="17" fill="#D6C58C" opacity="0.45"/>
+
+  <path d="M36 209 Q107 165 173 191 Q242 142 315 194
+           Q380 159 451 192 Q520 151 604 188 L604 250 L36 250 Z"
+        fill="#D8DCC8" opacity="0.65"/>
+
+  <path d="M36 226 Q125 187 204 219 Q297 178 382 219
+           Q474 178 604 218"
+        fill="none" stroke="#B9C3AA" stroke-width="2" opacity="0.6"/>
+
+  <path d="M44 91 Q76 74 108 90 M59 105 Q87 91 114 104
+           M504 133 Q540 117 573 134"
+        fill="none" stroke="#C7C4AA" stroke-width="1.5"
+        stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Decorative trees -->
+  <g fill="#82927A" opacity="0.45">
+    <path d="M77 181 L89 135 L101 181 Z"/>
+    <path d="M85 181 L89 112 L93 181 Z" fill="#697C67"/>
+    <path d="M553 183 L565 141 L577 183 Z"/>
+    <path d="M561 183 L565 120 L569 183 Z" fill="#697C67"/>
+  </g>
+
+  <!-- Road -->
+  <path d="M36 269 Q320 258 604 269 L604 307 L36 307 Z"
+        fill="#D9D3BB"/>
+  <path d="M36 269 Q320 258 604 269"
+        fill="none" stroke="#647365" stroke-width="2.5"
+        stroke-dasharray="12 8" opacity="0.65"/>
+
+  <rect x="36" y="271" width="568" height="36"
+        fill="url(#roadTexture)" opacity="0.8"/>
+
+  <line x1="48" y1="286" x2="592" y2="286"
+        stroke="#B5A77D" stroke-width="2"
+        stroke-dasharray="26 17" opacity="0.8"/>
+
+  <!-- Vehicle shadow -->
+  <ellipse cx="326" cy="254" rx="207" ry="15"
+           fill="#1F2A23" opacity="0.22" filter="url(#shadow)"/>
+
+  <!-- Vehicle rear mirror -->
+  <path d="M164 180 Q150 174 143 184 L146 195 L168 196 Z"
+        fill="#294D3D" stroke="#1F2A23" stroke-width="2"/>
+
+  <!-- Main vehicle body -->
+  <path d="M125 233
+           L137 209
+           L155 198
+           L165 177
+           Q176 145 216 145
+           L394 145
+           Q427 145 455 174
+           L494 190
+           Q520 197 525 217
+           L528 232
+           L517 243
+           L138 243
+           Z"
+        fill="url(#vehiclePaint)"
+        stroke="#1F2A23"
+        stroke-width="3"
+        stroke-linejoin="round"/>
+
+  <!-- Upper body highlight -->
+  <path d="M175 176 Q186 149 219 150 L391 150
+           Q424 150 448 178"
+        fill="none" stroke="#82A28A" stroke-width="2"
+        stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Rear window -->
+  <path d="M188 175
+           L216 153
+           L310 153
+           L310 187
+           L181 187 Z"
+        fill="url(#glass)" stroke="#1F4435" stroke-width="2"/>
+
+  <!-- Rear window reflections -->
+  <path d="M210 157 L228 157 L201 183 L186 183 Z"
+        fill="#FFFFFF" opacity="0.24"/>
+
+  <!-- Front window -->
+  <path d="M325 153
+           L391 153
+           Q416 153 437 184
+           L325 184 Z"
+        fill="url(#glass)" stroke="#1F4435" stroke-width="2"/>
+
+  <path d="M344 158 L365 158 L391 181 L374 181 Z"
+        fill="#FFFFFF" opacity="0.24"/>
+
+  <!-- Window pillars -->
+  <path d="M311 151 L316 151 L322 187 L311 187 Z"
+        fill="#192C22"/>
+
+  <path d="M391 151 L398 154 L428 185 L419 185 Z"
+        fill="#192C22"/>
+
+  <!-- Front side mirror -->
+  <path d="M430 180 L451 176 Q461 177 462 188
+           L457 195 L436 191 Z"
+        fill="#294D3D" stroke="#1F2A23" stroke-width="2"/>
+
+  <path d="M440 184 L455 183"
+        stroke="#A8C0AA" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Door outlines -->
+  <path d="M311 189 L307 237"
+        stroke="#193F30" stroke-width="2" fill="none"/>
+
+  <path d="M418 190 L430 236"
+        stroke="#193F30" stroke-width="2" fill="none"/>
+
+  <!-- Door handles -->
+  <rect x="251" y="197" width="28" height="4" rx="2"
+        fill="#C9B36F"/>
+  <rect x="355" y="197" width="28" height="4" rx="2"
+        fill="#C9B36F"/>
+
+  <!-- Door detailing -->
+  <path d="M183 217 Q240 222 297 216"
+        stroke="#789681" stroke-width="1.3" fill="none" opacity="0.55"/>
+
+  <path d="M325 216 Q370 220 408 215"
+        stroke="#789681" stroke-width="1.3" fill="none" opacity="0.55"/>
+
+  <!-- Vehicle side trim -->
+  <path d="M139 226 Q320 230 519 224"
+        fill="none" stroke="#192E23" stroke-width="3" opacity="0.7"/>
+
+  <path d="M140 231 Q320 235 515 229"
+        fill="none" stroke="#78947D" stroke-width="1.3" opacity="0.6"/>
+
+  <!-- Front headlight -->
+  <path d="M498 198 Q513 200 517 214 L508 219
+           L494 213 Z"
+        fill="#E8DCA8" stroke="#AF9D63" stroke-width="1.5"/>
+
+  <path d="M500 203 Q509 205 512 213"
+        fill="none" stroke="#FFF8D5" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <!-- Front bumper -->
+  <path d="M511 222 L528 221 L528 233
+           Q517 241 507 239"
+        fill="#23392C" stroke="#17271E" stroke-width="2"/>
+
+  <!-- Rear tail light -->
+  <path d="M145 202 L160 199 L157 215
+           L138 219 Z"
+        fill="#A94E3C" stroke="#773B30" stroke-width="1.5"/>
+
+  <path d="M144 207 L157 204"
+        stroke="#E7A28A" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <!-- Wheel arches -->
+  <path d="M172 237 Q176 199 215 199 Q255 199 259 239"
+        fill="none" stroke="#192E23" stroke-width="3"/>
+
+  <path d="M402 237 Q407 199 445 199 Q484 199 489 237"
+        fill="none" stroke="#192E23" stroke-width="3"/>
+
+  <!-- Wheels -->
+  <g>
+    <circle cx="215" cy="237" r="32" fill="#1F2A23"/>
+    <circle cx="215" cy="237" r="27" fill="url(#tire)"
+            stroke="#0F1812" stroke-width="2"/>
+    <circle cx="215" cy="237" r="20" fill="#B2A87F"/>
+    <circle cx="215" cy="237" r="16" fill="#D8D2BB"
+            stroke="#887C57" stroke-width="2"/>
+
+    <g stroke="#887C57" stroke-width="2.4" stroke-linecap="round">
+      <path d="M215 222 L215 252"/>
+      <path d="M200 237 L230 237"/>
+      <path d="M204.5 226.5 L225.5 247.5"/>
+      <path d="M225.5 226.5 L204.5 247.5"/>
+    </g>
+
+    <circle cx="215" cy="237" r="5" fill="url(#gold)"/>
+    <circle cx="215" cy="237" r="2" fill="#FFF2C3"/>
+  </g>
+
+  <g>
+    <circle cx="445" cy="237" r="32" fill="#1F2A23"/>
+    <circle cx="445" cy="237" r="27" fill="url(#tire)"
+            stroke="#0F1812" stroke-width="2"/>
+    <circle cx="445" cy="237" r="20" fill="#B2A87F"/>
+    <circle cx="445" cy="237" r="16" fill="#D8D2BB"
+            stroke="#887C57" stroke-width="2"/>
+
+    <g stroke="#887C57" stroke-width="2.4" stroke-linecap="round">
+      <path d="M445 222 L445 252"/>
+      <path d="M430 237 L460 237"/>
+      <path d="M434.5 226.5 L455.5 247.5"/>
+      <path d="M455.5 226.5 L434.5 247.5"/>
+    </g>
+
+    <circle cx="445" cy="237" r="5" fill="url(#gold)"/>
+    <circle cx="445" cy="237" r="2" fill="#FFF2C3"/>
+  </g>
+
+  <!-- Roof antenna -->
+  <path d="M376 145 L383 133"
+        stroke="#233B2E" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <!-- Small brand emblem -->
+  <circle cx="475" cy="211" r="5" fill="url(#gold)"/>
+  <path d="M472 211 L475 208 L478 211 L475 214 Z"
+        fill="#FFF0BE"/>
+
+  <!-- Top-left label -->
+  <rect x="39" y="34" width="150" height="24" rx="12"
+        fill="#2F5A47"/>
+  <circle cx="53" cy="46" r="3" fill="#D6B75E"/>
+  <text x="63" y="50"
+        font-family="Arial, sans-serif"
+        font-size="10"
+        font-weight="700"
+        fill="#F4F0E3"
+        letter-spacing="1.1">VEHICLE PREVIEW</text>
+
+  <!-- Decorative registration mark -->
+  <g transform="translate(570 43)" opacity="0.6">
+    <circle cx="0" cy="0" r="15" fill="none"
+            stroke="#A89A6B" stroke-width="1.2"/>
+    <path d="M-7 0 L-2 5 L8 -6"
+          fill="none" stroke="#A89A6B"
+          stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="320" y="326"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16"
+        font-weight="700"
+        fill="#1F2A23"
+        letter-spacing="3">RIDENOW FLEET</text>
+
+  <text x="320" y="338"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="6"
+        fill="#778072"
+        letter-spacing="2">MOVE WITH CONFIDENCE</text>
+
+</svg>

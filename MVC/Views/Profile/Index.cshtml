@@ -1,0 +1,336 @@
+@{
+    ViewData["Title"] = "My Driver Profile & Credentials";
+}
+
+<section class="container-editorial py-2 py-md-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <span class="rn-badge rn-badge-primary mb-1">
+                <i class="bi bi-person-vcard-fill" aria-hidden="true"></i> Verified Gujarat Driver Pass
+            </span>
+            <h1 class="h2 mb-0" id="lblProfilePageTitle">Driver Profile &amp; Mobility Credentials</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/Booking/MyBookings" class="btn-rn-outline" id="lnkProfileMyBookings">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                <span>My Bookings</span>
+            </a>
+            <a href="/Catalog/Index" class="btn-rn-primary" id="lnkBackToCatalog">
+                <i class="bi bi-car-front" aria-hidden="true"></i>
+                <span>Browse Fleet Catalog</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="rn-kpi-grid mb-3 gsap-hero-reveal">
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Total Trips Booked</span>
+                <i class="bi bi-ticket-perforated-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblProfTotalTrips">0</div>
+            <span class="rn-spec-chip">All-Time Reservations</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Active &amp; Confirmed</span>
+                <i class="bi bi-calendar2-check-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblProfActiveTrips">0</div>
+            <span class="rn-badge rn-badge-success">Upcoming / In-Transit</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Completed Journeys</span>
+                <i class="bi bi-check2-circle fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblProfCompletedTrips">0</div>
+            <span class="rn-badge rn-badge-secondary">Eligible for Reviews</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Settled Rental Value</span>
+                <i class="bi bi-currency-rupee fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblProfTotalSpend">INR 0</div>
+            <span class="rn-badge rn-badge-accent">18% GST Compliant</span>
+        </div>
+    </div>
+
+    <div class="row g-3 g-lg-4 align-items-start">
+        <div class="col-12 col-lg-4 gsap-hero-reveal">
+            <div class="rn-ticket-card p-3 p-md-4">
+                <div class="d-flex align-items-center gap-3">
+                    <img id="imgProfilePreview"
+                         src="/assets/vehicles/placeholder-car.svg"
+                         alt="Driver profile photo"
+                         class="rn-profile-avatar-frame flex-shrink-0"
+                         width="104"
+                         height="104" />
+                    <div class="min-w-0">
+                        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                            <span class="rn-badge rn-badge-accent" id="lblCardRole">Customer</span>
+                            <span class="rn-badge rn-badge-success" id="lblEligibilityBadge">
+                                <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified Pass
+                            </span>
+                        </div>
+                        <h2 class="h4 mb-0 text-truncate" id="lblCardFullName">Driver</h2>
+                        <p class="text-muted-ink small mb-0 text-truncate" id="lblCardEmail">driver@@ridenow.in</p>
+                    </div>
+                </div>
+
+                <div class="mt-3 p-2 px-3 rounded border" style="background-color: var(--color-paper);">
+                    <div class="d-flex justify-content-between align-items-center small mb-1">
+                        <span class="fw-semibold">Driver Pass Completeness</span>
+                        <strong id="lblCompletenessPct">100%</strong>
+                    </div>
+                    <div class="rn-completeness-track">
+                        <div class="rn-completeness-fill" id="barProfileCompleteness" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="d-grid gap-2 small">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted-ink"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>RTO State / Zone</span>
+                        <strong class="font-monospace" id="lblPassRtoCode">GJ-05 (Gujarat)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted-ink"><i class="bi bi-person-check-fill me-1" aria-hidden="true"></i>Verified Driver Age</span>
+                        <strong id="lblPassDriverAge">21+ Years (Eligible)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted-ink"><i class="bi bi-calendar-range-fill me-1" aria-hidden="true"></i>License Validity</span>
+                        <strong id="lblPassLicenseValidity">Active</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted-ink"><i class="bi bi-shield-fill-check me-1" aria-hidden="true"></i>Checkout Privilege</span>
+                        <span class="rn-spec-chip">10-Min Instant Hold</span>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div>
+                    <span class="rn-form-label" id="lblUploadPhoto">Update Driver Pass Photograph</span>
+                    <input type="file"
+                           id="txtPhotoFile"
+                           name="txtPhotoFile"
+                           class="d-none"
+                           accept=".jpg,.jpeg,.png,.webp" />
+
+                    <div class="p-2 rounded border mb-2 d-flex align-items-center justify-content-between gap-2" style="background-color: var(--color-paper);">
+                        <label for="txtPhotoFile" class="btn-rn-outline px-3 py-1 mb-0" style="min-height: 36px; cursor: pointer;">
+                            <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                            <span>Choose image</span>
+                        </label>
+                        <span class="small text-muted-ink text-truncate" id="lblSelectedPhotoName">No file selected</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <span class="text-muted-ink" style="font-size: 0.75rem;">.jpg, .png, .webp (max 5 MB)</span>
+                        <button type="button" id="btnUploadPhoto" class="btn-rn-accent px-3" style="min-height: 38px;">
+                            <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+                            <span id="lblBtnUploadPhoto">Upload photo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8 gsap-hero-reveal">
+            <div class="rn-card p-3 p-md-4 mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h3 class="h4 mb-0" id="lblPersonalSection">Personal &amp; Driving License Details</h3>
+                        <p class="small text-muted-ink mb-0">Used for automated age verification (21+) and Gujarat hub Check-Out handovers.</p>
+                    </div>
+                    <span class="rn-spec-chip"><i class="bi bi-lock-fill" aria-hidden="true"></i> JWT Claim Scoped</span>
+                </div>
+
+                <div id="lblProfileAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+                <form id="frmProfile" novalidate="novalidate" aria-labelledby="lblPersonalSection">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label for="txtFullName" class="rn-form-label" id="lblFullName">Full legal name (as on license)</label>
+                            <input type="text"
+                                   id="txtFullName"
+                                   name="txtFullName"
+                                   class="rn-form-control"
+                                   maxlength="100"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtEmailReadonly" class="rn-form-label" id="lblEmailReadonly">Registered Email address</label>
+                            <input type="email"
+                                   id="txtEmailReadonly"
+                                   class="rn-form-control"
+                                   readonly="readonly"
+                                   disabled="disabled" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtMobile" class="rn-form-label" id="lblMobile">Mobile number (10 digits)</label>
+                            <input type="tel"
+                                   id="txtMobile"
+                                   name="txtMobile"
+                                   class="rn-form-control"
+                                   placeholder="9876543210"
+                                   maxlength="10"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtDateOfBirth" class="rn-form-label" id="lblDateOfBirth">Date of birth (Min 21 years)</label>
+                            <input type="text"
+                                   id="txtDateOfBirth"
+                                   name="txtDateOfBirth"
+                                   class="w-100"
+                                   placeholder="YYYY-MM-DD" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtDrivingLicense" class="rn-form-label" id="lblDrivingLicense">15-character Indian driving license</label>
+                            <input type="text"
+                                   id="txtDrivingLicense"
+                                   name="txtDrivingLicense"
+                                   class="rn-form-control text-uppercase font-monospace"
+                                   placeholder="GJ0520180012345"
+                                   maxlength="15" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtLicenseExpiry" class="rn-form-label" id="lblLicenseExpiry">Driving license expiry date</label>
+                            <input type="text"
+                                   id="txtLicenseExpiry"
+                                   name="txtLicenseExpiry"
+                                   class="w-100"
+                                   placeholder="YYYY-MM-DD" />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="txtAddress" class="rn-form-label" id="lblAddress">Residential / billing address</label>
+                            <input type="text"
+                                   id="txtAddress"
+                                   name="txtAddress"
+                                   class="rn-form-control"
+                                   placeholder="House number, street, city, Gujarat PIN number"
+                                   maxlength="300" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 d-flex justify-content-end">
+                        <button type="button" id="btnSaveProfile" class="btn-rn-primary">
+                            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                            <span id="lblBtnSaveProfile">Save profile changes</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="rn-card p-3 p-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h3 class="h4 mb-0" id="lblPasswordSection">Change Account Password</h3>
+                        <p class="small text-muted-ink mb-0">Protected by 6-digit Gmail OTP verification and automatic refresh-token rotation.</p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="rn-badge rn-badge-success d-none" id="lblPwdOtpVerifiedBadge">
+                            <i class="bi bi-patch-check-fill" aria-hidden="true"></i> OTP Verified
+                        </span>
+                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="btnToggleProfilePasswords">
+                            Show passwords
+                        </button>
+                    </div>
+                </div>
+
+                <div id="lblPasswordAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+                <div id="lblPasswordSuccess" class="alert alert-success d-none" role="status" aria-live="polite"></div>
+
+                <form id="frmChangePassword" novalidate="novalidate" aria-labelledby="lblPasswordSection">
+                    <div class="p-3 rounded border mb-3" style="background-color: var(--color-paper);">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-12 col-sm-5">
+                                <label for="txtPwdOtp" class="rn-form-label" id="lblPwdOtp">6-digit Gmail verification code</label>
+                                <input type="text"
+                                       id="txtPwdOtp"
+                                       name="txtPwdOtp"
+                                       class="rn-form-control font-monospace"
+                                       placeholder="Enter 6-digit code"
+                                       inputmode="numeric"
+                                       autocomplete="one-time-code"
+                                       maxlength="6"
+                                       required="required" />
+                            </div>
+                            <div class="col-6 col-sm-4 d-grid">
+                                <button type="button" id="btnSendPwdOtp" class="btn-rn-accent w-100">
+                                    <i class="bi bi-send-fill" aria-hidden="true"></i>
+                                    <span id="lblBtnSendPwdOtp">Send OTP</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-3 d-grid">
+                                <button type="button" id="btnVerifyPwdOtp" class="btn-rn-outline w-100">
+                                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                    <span id="lblBtnVerifyPwdOtp">Verify</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="small text-muted-ink mt-1 d-none" id="lblPwdOtpTimer" aria-live="polite"></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="txtCurrentPassword" class="rn-form-label" id="lblCurrentPassword">Current password</label>
+                            <input type="password"
+                                   id="txtCurrentPassword"
+                                   name="txtCurrentPassword"
+                                   class="rn-form-control rn-prof-pwd-input"
+                                   autocomplete="current-password"
+                                   maxlength="64"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="txtNewPassword" class="rn-form-label" id="lblNewPassword">New password</label>
+                            <input type="password"
+                                   id="txtNewPassword"
+                                   name="txtNewPassword"
+                                   class="rn-form-control rn-prof-pwd-input"
+                                   autocomplete="new-password"
+                                   maxlength="64"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="txtConfirmNewPassword" class="rn-form-label" id="lblConfirmNewPassword">Confirm new password</label>
+                            <input type="password"
+                                   id="txtConfirmNewPassword"
+                                   name="txtConfirmNewPassword"
+                                   class="rn-form-control rn-prof-pwd-input"
+                                   autocomplete="new-password"
+                                   maxlength="64"
+                                   required="required" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 d-flex justify-content-end">
+                        <button type="button" id="btnChangePassword" class="btn-rn-primary">
+                            <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                            <span id="lblBtnChangePassword">Update password</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/ProfilePage.js" defer="defer"></script>
+}

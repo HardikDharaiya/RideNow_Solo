@@ -1,0 +1,345 @@
+@{
+    ViewData["Title"] = "4-Step Vehicle Reservation Wizard";
+}
+
+<section class="container-editorial py-2 py-md-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 mb-md-3 gap-2">
+        <div>
+            <span class="rn-badge rn-badge-secondary mb-1">
+                <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i> GiST Zero-Overlap Protected
+            </span>
+            <h1 class="h2 mb-0" id="lblWizardHeading">Complete Your Vehicle Reservation</h1>
+        </div>
+        <div id="lblHoldTimerBanner" class="rn-badge rn-badge-accent d-none" aria-live="polite">
+            <i class="bi bi-stopwatch" aria-hidden="true"></i>
+            <span>Checkout Hold Active: <strong id="lblHoldCountdown">10:00</strong></span>
+        </div>
+    </div>
+
+    <div class="rn-wizard-steps" role="tablist" aria-label="Reservation wizard steps">
+        <div class="rn-wizard-step active" id="tbctrStep1Indicator" role="tab" aria-selected="true">
+            <span class="rn-wizard-step-num">1</span>
+            <span class="rn-wizard-step-label">Dates &amp; Gujarat Hub</span>
+        </div>
+        <div class="rn-wizard-step" id="tbctrStep2Indicator" role="tab" aria-selected="false">
+            <span class="rn-wizard-step-num">2</span>
+            <span class="rn-wizard-step-label">Add-On Extras &amp; Promo</span>
+        </div>
+        <div class="rn-wizard-step" id="tbctrStep3Indicator" role="tab" aria-selected="false">
+            <span class="rn-wizard-step-num">3</span>
+            <span class="rn-wizard-step-label">Driver &amp; License Check</span>
+        </div>
+        <div class="rn-wizard-step" id="tbctrStep4Indicator" role="tab" aria-selected="false">
+            <span class="rn-wizard-step-num">4</span>
+            <span class="rn-wizard-step-label">Hold &amp; Multi-Gateway Pay</span>
+        </div>
+    </div>
+
+    <div id="lblWizardAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+    <div class="row g-3 g-lg-4 align-items-start">
+        <div class="col-12 col-lg-8">
+            <div id="pnlWizardStep1" class="rn-card p-3 p-md-4">
+                <h2 class="h4 mb-3">Step 1: Confirm Schedule &amp; Pickup / Dropoff Hubs</h2>
+                <form id="frmWizardStep1" novalidate="novalidate">
+                    <div class="row g-2 g-md-3">
+                        <div class="col-12">
+                            <span class="rn-form-label">Rental option</span>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <label class="rn-gateway-option w-100 px-2" for="rdoWizDaily">
+                                        <input class="form-check-input mt-0 rdo-wiz-tier" type="radio" name="rdoWizTier" id="rdoWizDaily" value="Daily" checked="checked" />
+                                        <span class="fw-semibold small">Daily</span>
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="rn-gateway-option w-100 px-2" for="rdoWizHourly">
+                                        <input class="form-check-input mt-0 rdo-wiz-tier" type="radio" name="rdoWizTier" id="rdoWizHourly" value="Hourly" />
+                                        <span class="fw-semibold small">Hourly</span>
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="rn-gateway-option w-100 px-2" for="rdoWizLongTerm">
+                                        <input class="form-check-input mt-0 rdo-wiz-tier" type="radio" name="rdoWizTier" id="rdoWizLongTerm" value="LongTerm" />
+                                        <span class="fw-semibold small">Weekly</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <label for="txtWizPickup" class="rn-form-label">Pickup date &amp; time</label>
+                            <input id="txtWizPickup" class="w-100" />
+                        </div>
+
+                        <div class="col-6">
+                            <label for="txtWizReturn" class="rn-form-label">Return (+60m buffer)</label>
+                            <input id="txtWizReturn" class="w-100" />
+                        </div>
+
+                        <div class="col-12">
+                            <span class="rn-form-label">Pickup city &amp; hub</span>
+                            <div id="clpWizPickupHub"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="cmbWizReturnLocation" class="rn-form-label">Dropoff hub</label>
+                            <input id="cmbWizReturnLocation" class="w-100" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3 mt-md-4 d-flex justify-content-end">
+                        <button type="button" id="btnNextToStep2" class="btn-rn-primary">
+                            <span>Continue to Add-On Extras</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="pnlWizardStep2" class="rn-card p-3 p-md-4 d-none">
+                <h2 class="h4 mb-3">Step 2: Select Add-On Extras &amp; Promotional Code</h2>
+                <div class="row g-2 g-md-3 mb-3 rn-snap-strip">
+                    <div class="col-12 col-md-4">
+                        <div class="p-3 rounded border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="form-check">
+                                    <input class="form-check-input chk-wiz-extra" type="checkbox" id="chkExtraZeroDep" data-name="Zero-Depreciation Shield" data-price="450" />
+                                    <label class="form-check-label fw-bold" for="chkExtraZeroDep">Zero-Dep Shield</label>
+                                </div>
+                                <p class="small text-muted-ink mt-1 mb-2">Full waiver on minor exterior scratches and windshield chips.</p>
+                            </div>
+                            <span class="rn-spec-chip align-self-start">INR 450.00 flat</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="p-3 rounded border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="form-check">
+                                    <input class="form-check-input chk-wiz-extra" type="checkbox" id="chkExtraChildSeat" data-name="ISOFIX Child Safety Seat" data-price="300" />
+                                    <label class="form-check-label fw-bold" for="chkExtraChildSeat">ISOFIX Child Seat</label>
+                                </div>
+                                <p class="small text-muted-ink mt-1 mb-2">Sanitized rear-facing or forward-facing child safety seat.</p>
+                            </div>
+                            <span class="rn-spec-chip align-self-start">INR 300.00 flat</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="p-3 rounded border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="form-check">
+                                    <input class="form-check-input chk-wiz-extra" type="checkbox" id="chkExtraFastag" data-name="Express Highway Concierge" data-price="250" />
+                                    <label class="form-check-label fw-bold" for="chkExtraFastag">Highway Concierge</label>
+                                </div>
+                                <p class="small text-muted-ink mt-1 mb-2">Priority hub handover + 24x7 Gujarat highway assistance.</p>
+                            </div>
+                            <span class="rn-spec-chip align-self-start">INR 250.00 flat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="txtWizPromoCode" class="rn-form-label">Promotional offer code (optional)</label>
+                    <div class="row g-2">
+                        <div class="col-8">
+                            <input type="text"
+                                   id="txtWizPromoCode"
+                                   class="rn-form-control text-uppercase"
+                                   placeholder="GUJARAT10 or SURATFIRST"
+                                   maxlength="30" />
+                        </div>
+                        <div class="col-4 d-grid">
+                            <button type="button" id="btnApplyWizPromo" class="btn-rn-accent w-100">Apply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3 mt-md-4 d-flex flex-wrap justify-content-between gap-2">
+                    <button type="button" id="btnBackToStep1" class="btn-rn-outline">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i><span>Back</span>
+                    </button>
+                    <button type="button" id="btnNextToStep3" class="btn-rn-primary">
+                        <span>Continue to Driver Verification</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="pnlWizardStep3" class="rn-card p-3 p-md-4 d-none">
+                <h2 class="h4 mb-3">Step 3: Driver Eligibility &amp; Indian Driving License Verification</h2>
+                <form id="frmWizardStep3" novalidate="novalidate">
+                    <div class="row g-2 g-md-3">
+                        <div class="col-12 col-sm-6">
+                            <label for="txtWizDriverName" class="rn-form-label">Primary driver full name</label>
+                            <input type="text" id="txtWizDriverName" name="txtWizDriverName" class="rn-form-control" maxlength="100" required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtWizDriverMobile" class="rn-form-label">Mobile number (10 digits)</label>
+                            <input type="tel" id="txtWizDriverMobile" name="txtWizDriverMobile" class="rn-form-control" maxlength="10" required="required" />
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <label for="txtWizDob" class="rn-form-label">Date of birth (Min 21)</label>
+                            <input type="text" id="txtWizDob" name="txtWizDob" class="rn-form-control w-100" required="required" />
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <label for="txtWizLicenseExpiry" class="rn-form-label">License expiry</label>
+                            <input type="text" id="txtWizLicenseExpiry" name="txtWizLicenseExpiry" class="rn-form-control w-100" required="required" />
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="txtWizLicenseNumber" class="rn-form-label">Indian driving license</label>
+                            <input type="text"
+                                   id="txtWizLicenseNumber"
+                                   name="txtWizLicenseNumber"
+                                   class="rn-form-control text-uppercase"
+                                   placeholder="GJ0520180012345"
+                                   maxlength="15"
+                                   required="required" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3 mt-md-4 d-flex flex-wrap justify-content-between gap-2">
+                        <button type="button" id="btnBackToStep2" class="btn-rn-outline">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i><span>Back</span>
+                        </button>
+                        <button type="button" id="btnLockHoldAndProceedStep4" class="btn-rn-primary">
+                            <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                            <span id="lblBtnHoldAndCreate">Acquire 10-Min Hold &amp; Proceed to Payment</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="pnlWizardStep4" class="rn-card p-3 p-md-4 d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h4 mb-0">Step 4: Multi-Gateway Checkout &amp; Instant PDF Invoice</h2>
+                    <span class="rn-spec-chip font-monospace" id="lblCreatedBookingRef">RN-PENDING</span>
+                </div>
+
+                <div class="mb-3">
+                    <span class="rn-form-label">Select payment gateway</span>
+                    <div class="row g-2">
+                        <div class="col-12 col-sm-4">
+                            <label class="rn-gateway-option w-100" for="rdoGatewayUpi">
+                                <input class="form-check-input mt-0 rdo-gateway-choice" type="radio" name="rdoGatewayChoice" id="rdoGatewayUpi" value="UPI" checked="checked" />
+                                <span class="fw-bold small"><i class="bi bi-qr-code-scan me-1" aria-hidden="true"></i>Instant UPI</span>
+                            </label>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <label class="rn-gateway-option w-100" for="rdoGatewayCard">
+                                <input class="form-check-input mt-0 rdo-gateway-choice" type="radio" name="rdoGatewayChoice" id="rdoGatewayCard" value="Card" />
+                                <span class="fw-bold small"><i class="bi bi-credit-card me-1" aria-hidden="true"></i>Card (Luhn)</span>
+                            </label>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <label class="rn-gateway-option w-100" for="rdoGatewayWallet">
+                                <input class="form-check-input mt-0 rdo-gateway-choice" type="radio" name="rdoGatewayChoice" id="rdoGatewayWallet" value="Wallet" />
+                                <span class="fw-bold small"><i class="bi bi-wallet2 me-1" aria-hidden="true"></i>Wallet</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pnlGatewayUpi" class="p-3 rounded border mb-3">
+                    <label for="txtUpiId" class="rn-form-label">Virtual Payment Address (UPI ID)</label>
+                    <input type="text" id="txtUpiId" class="rn-form-control" placeholder="aarav.patel@@okaxis" value="aarav.patel@@okaxis" />
+                    <p class="small text-muted-ink mt-1 mb-0">Format: username@@bank (instant confirmation with emailed PDF GST invoice).</p>
+                </div>
+
+                <div id="pnlGatewayCard" class="p-3 rounded border mb-3 d-none">
+                    <div class="row g-2 g-md-3">
+                        <div class="col-12 col-md-6">
+                            <label for="txtCardNumber" class="rn-form-label">Card number (Luhn validated, never stored)</label>
+                            <input type="text" id="txtCardNumber" class="rn-form-control font-monospace" placeholder="4111111111111111" maxlength="19" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="txtCardExpiry" class="rn-form-label">Expiry (MM/YY)</label>
+                            <input type="text" id="txtCardExpiry" class="rn-form-control" placeholder="08/29" value="08/29" maxlength="5" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="txtCardCvv" class="rn-form-label">Security code</label>
+                            <input type="password" id="txtCardCvv" class="rn-form-control" placeholder="123" value="123" maxlength="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pnlGatewayWallet" class="p-3 rounded border mb-3 d-none">
+                    <p class="mb-0 small">
+                        <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
+                        <strong>RideNow Corporate &amp; Personal Mobility Wallet:</strong> Sufficient simulated balance available for instant settlement.
+                    </p>
+                </div>
+
+                <div class="mt-3 mt-md-4 d-grid">
+                    <button type="button" id="btnCompletePayment" class="btn-rn-primary w-100">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        <span id="lblBtnCompletePayment">Confirm Payment &amp; Generate GST Receipt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="rn-ticket-card p-3 p-md-4 sticky-lg-top rn-wizard-summary-card">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                    <span class="rn-badge rn-badge-secondary" id="lblSummaryCategory">Vehicle</span>
+                    <span class="small font-monospace" id="lblSummaryPlate">GJ-05</span>
+                </div>
+                <h3 class="h5 mb-1" id="lblSummaryVehicleTitle">Loading vehicle...</h3>
+                <p class="small text-muted-ink mb-2" id="lblSummaryHubText"></p>
+
+                <img id="imgSummaryVehicle"
+                     src="/assets/vehicles/placeholder-car.svg"
+                     alt="Selected vehicle"
+                     class="w-100 rounded border mb-2 rn-hide-compact"
+                     width="340"
+                     height="185" />
+
+                <div class="rn-ticket-perforation my-2"></div>
+
+                <div class="d-grid gap-1 gap-md-2 small">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Duration</span>
+                        <strong class="text-end" id="lblSumDuration">-</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Adjusted base (<span id="lblSumMult">1.00x</span>)</span>
+                        <strong class="text-end" id="lblSumBase">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Add-on extras</span>
+                        <strong class="text-end" id="lblSumExtras">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Promo discount</span>
+                        <strong class="text-end" id="lblSumDiscount">- INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">9% CGST + 9% SGST</span>
+                        <strong class="text-end" id="lblSumGst">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Refundable deposit</span>
+                        <strong class="text-end" id="lblSumDeposit">INR 0.00</strong>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-2 my-md-3"></div>
+
+                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                    <span class="fw-bold">Payable Total</span>
+                    <span class="h4 fw-bold mb-0" id="lblSumGrandTotal">INR 0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/BookingWizardPage.js" defer="defer"></script>
+}

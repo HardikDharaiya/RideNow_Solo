@@ -1,0 +1,231 @@
+.rn-filter-collapse-toggle {
+    display: none;
+}
+
+.rn-snap-strip {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.rn-snap-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.rn-vehicle-grid-container.rn-mode-list > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+.rn-vehicle-grid-container.rn-mode-list .rn-ticket-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem !important;
+}
+
+.rn-vehicle-grid-container.rn-mode-list .rn-car-card-media {
+    width: 195px;
+    max-width: 36%;
+    height: 122px;
+    object-fit: cover;
+    margin-bottom: 0 !important;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1279.98px) and (min-width: 1024px) {
+    .rn-admin-sidebar {
+        width: 228px;
+        padding: 0.85rem;
+    }
+
+    .rn-admin-main {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .rn-wizard-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rn-filter-collapse-toggle {
+        display: inline-flex;
+    }
+
+    .rn-collapsible-panel.is-mobile-collapsed {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --rn-nav-height: 56px;
+        --rn-card-pad: 1rem;
+    }
+
+    .rn-hero-section {
+        padding: 1.15rem 0;
+    }
+
+    .rn-hide-compact {
+        display: none !important;
+    }
+
+    .rn-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .rn-kpi-card {
+        padding: 0.8rem;
+    }
+
+    .rn-kpi-value {
+        font-size: 1.35rem;
+    }
+
+    .rn-snap-strip {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.75rem;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-bottom: 0.25rem;
+    }
+
+    .rn-snap-strip > [class*="col-"] {
+        flex: 0 0 82%;
+        max-width: 82%;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        scroll-snap-align: start;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid {
+        --bs-gutter-x: 0.6rem;
+        --bs-gutter-y: 0.6rem;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid .rn-ticket-card {
+        padding: 0.65rem !important;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid .rn-car-card-media {
+        height: 102px;
+        object-fit: cover;
+        margin-bottom: 0.45rem !important;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid h3,
+    .rn-vehicle-grid-container.rn-mode-grid .h5 {
+        font-size: 0.92rem;
+        line-height: 1.25;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid .rn-car-secondary-meta {
+        display: none !important;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-grid .btn-rn-primary,
+    .rn-vehicle-grid-container.rn-mode-grid .btn-rn-outline {
+        min-height: 38px;
+        padding: 0.35rem 0.55rem;
+        font-size: 0.78rem;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-list .rn-ticket-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .rn-vehicle-grid-container.rn-mode-list .rn-car-card-media {
+        width: 100%;
+        max-width: 100%;
+        height: 155px;
+    }
+
+    .rn-fleet-map-canvas {
+        height: 320px;
+    }
+
+    .rn-footer {
+        padding: 1.5rem 0 1rem;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .rn-wizard-steps {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+    }
+
+    .rn-wizard-step {
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .rn-snap-strip > [class*="col-"] {
+        flex: 0 0 86%;
+        max-width: 86%;
+    }
+
+    .k-window-content {
+        padding: 0.85rem !important;
+    }
+
+    .k-grid td,
+    .k-grid-header .k-header {
+        padding: 0.5rem 0.55rem !important;
+    }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+    :root {
+        --rn-nav-height: 48px;
+        --rn-card-pad: 0.8rem;
+    }
+
+    .rn-hero-section {
+        padding: 0.65rem 0;
+    }
+
+    .rn-navbar .btn-rn-primary,
+    .rn-navbar .btn-rn-outline,
+    .rn-navbar .rn-nav-link {
+        min-height: 44px;
+        padding: 0.35rem 0.7rem;
+    }
+
+    .rn-hide-compact,
+    .road-line-divider {
+        display: none !important;
+    }
+
+    .rn-snap-strip {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.75rem;
+    }
+
+    .rn-snap-strip > [class*="col-"] {
+        flex: 0 0 42%;
+        max-width: 42%;
+        scroll-snap-align: start;
+    }
+
+    .rn-fleet-map-canvas {
+        height: calc(100vh - 150px);
+        min-height: 240px;
+    }
+}

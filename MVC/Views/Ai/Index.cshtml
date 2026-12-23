@@ -1,0 +1,171 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "AI Dynamic Pricing & 14-Day Demand Forecast Console";
+}
+
+<section aria-labelledby="lblAiConsoleHeading">
+    <div class="row g-3 align-items-end justify-content-between mb-4">
+        <div class="col-12 col-xl-6">
+            <span class="rn-badge rn-badge-primary mb-2">
+                <i class="bi bi-cpu-fill" aria-hidden="true"></i> FastAPI Forecast + NVIDIA NIM Dynamic Pricing
+            </span>
+            <h1 class="h2 mb-0" id="lblAiConsoleHeading">AI Pricing &amp; 14-Day Demand Forecast Console</h1>
+        </div>
+        <div class="col-12 col-xl-6">
+            <div class="row g-2 align-items-center justify-content-xl-end">
+                <div class="col-12 col-sm-5">
+                    <label for="cmbAiCategory" class="visually-hidden">Select vehicle category</label>
+                    <input id="cmbAiCategory" class="w-100" />
+                </div>
+                <div class="col-6 col-sm-auto d-grid">
+                    <button type="button" id="btnRefreshForecast" class="btn-rn-outline w-100">
+                        <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                        <span>Load forecast</span>
+                    </button>
+                </div>
+                <div class="col-6 col-sm-auto d-grid">
+                    <button type="button" id="btnRunAiRecommend" class="btn-rn-primary w-100">
+                        <i class="bi bi-stars" aria-hidden="true"></i>
+                        <span id="lblBtnRunAi">Recommend price</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lblAiAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+    <div class="rn-kpi-grid mb-4">
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">14-Day Demand Score</span>
+                <i class="bi bi-activity fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiDemandScore">-</div>
+            <span class="rn-spec-chip">Predicted Utilization Index</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Forecast Holdout MAPE</span>
+                <i class="bi bi-bullseye fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiHoldoutMape">-</div>
+            <span class="rn-badge rn-badge-success">24-Month Seasonal Backtest</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Suggested Multiplier</span>
+                <i class="bi bi-sliders fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiLatestMultiplier">1.00x</div>
+            <span class="rn-badge rn-badge-accent">Clamped 0.80x &ndash; 1.60x</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Active Inference Source</span>
+                <i class="bi bi-cloud-check-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="mt-2 mb-1">
+                <span class="rn-badge rn-badge-primary" id="lblKpiActiveSource">Ready</span>
+            </div>
+            <span class="small text-muted-ink">NIM Cloud + Rules Fallback</span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4 align-items-stretch">
+        <div class="col-12 col-xl-7">
+            <div class="rn-card p-3 p-md-4 h-100 d-flex flex-column">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h2 class="h5 fw-bold mb-0" id="lblChartHeading">14-Day Category Demand Forecast</h2>
+                        <p class="small text-muted-ink mb-0">Predicted daily utilization (%) and booking volume over the next 14 days.</p>
+                    </div>
+                    <span class="rn-spec-chip" id="lblChartCategoryChip">SUV</span>
+                </div>
+                <div class="position-relative flex-grow-1" style="min-height: 290px;">
+                    <canvas id="cnvDemandForecast" aria-label="14-day demand forecast line chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-5">
+            <div class="rn-ticket-card p-4 h-100 d-flex flex-column justify-content-between" id="pnlLatestRecommendation">
+                <div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <span class="rn-badge rn-badge-accent" id="lblRecCategoryBadge">Select Category</span>
+                        <span class="rn-badge rn-badge-primary" id="lblRecSourceBadge">Awaiting Run</span>
+                    </div>
+                    <h2 class="h4 mb-3">Latest Dynamic Pricing Proposal</h2>
+
+                    <div class="row g-2 small mb-3">
+                        <div class="col-4">
+                            <div class="p-2 rounded border text-center">
+                                <span class="text-muted-ink d-block">Current Daily</span>
+                                <strong id="lblRecCurrentDaily">INR 0.00</strong>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 rounded border text-center">
+                                <span class="text-muted-ink d-block">Multiplier</span>
+                                <strong id="lblRecMultiplier">1.00x</strong>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 rounded border text-center">
+                                <span class="text-muted-ink d-block">Recommended</span>
+                                <strong id="lblRecSuggestedDaily">INR 0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rn-ticket-perforation my-3"></div>
+
+                    <div class="mb-3">
+                        <h3 class="h6 fw-bold mb-1">Pricing Rationale</h3>
+                        <p class="small text-muted-ink mb-0" id="lblRecRationale">
+                            Click "Recommend price" to generate an AI-backed dynamic pricing recommendation and fleet allocation plan for the selected category.
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h3 class="h6 fw-bold mb-1">Gujarat Hub Allocation Advice</h3>
+                        <p class="small text-muted-ink mb-0" id="lblRecAllocation">-</p>
+                    </div>
+                </div>
+
+                <div id="pnlLatestDecisionButtons" class="d-none">
+                    <div class="rn-ticket-perforation my-3"></div>
+                    <div class="row g-2">
+                        <div class="col-12 col-sm-7 d-grid">
+                            <button type="button" id="btnAcceptInsight" class="btn-rn-primary w-100">
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                <span>Accept &amp; Apply Rate Rule</span>
+                            </button>
+                        </div>
+                        <div class="col-12 col-sm-5 d-grid">
+                            <button type="button" id="btnRejectInsight" class="btn-rn-outline w-100">
+                                <i class="bi bi-x-circle" aria-hidden="true"></i>
+                                <span>Reject</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rn-card p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 fw-bold mb-0">AI Recommendation Governance Ledger</h2>
+            <span class="rn-spec-chip" id="lblInsightsCountChip">0 insights</span>
+        </div>
+        <div id="lstAiInsights" class="d-grid gap-3" aria-live="polite"></div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/AiConsolePage.js" defer="defer"></script>
+}

@@ -1,0 +1,336 @@
+.k-widget,
+.k-grid,
+.k-window,
+.k-popup,
+.k-picker,
+.k-dropdown,
+.k-dropdownlist,
+.k-datepicker,
+.k-datetimepicker,
+.k-combobox,
+.k-numerictextbox,
+.k-slider {
+    font-family: var(--font-sans) !important;
+    color: var(--color-ink) !important;
+    box-sizing: border-box;
+}
+
+.k-picker,
+.k-dropdown,
+.k-dropdownlist,
+.k-datepicker,
+.k-datetimepicker,
+.k-combobox,
+.k-numerictextbox,
+.k-slider-horizontal {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.k-picker,
+.k-picker-solid,
+.k-input,
+.k-input-solid,
+.k-dropdownlist,
+.k-dropdown .k-dropdown-wrap,
+.k-datepicker .k-picker-wrap,
+.k-datetimepicker .k-picker-wrap,
+.k-combobox .k-dropdown-wrap,
+.k-numerictextbox .k-numeric-wrap,
+.k-textbox {
+    background-color: var(--color-paper) !important;
+    background-image: none !important;
+    color: var(--color-ink) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-sm) !important;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0 !important;
+}
+
+.k-input-inner,
+.k-input-value-text,
+.k-dropdown .k-dropdown-wrap .k-input,
+.k-datepicker .k-picker-wrap .k-input,
+.k-datetimepicker .k-picker-wrap .k-input,
+input.k-input-inner.rn-form-control {
+    background-color: transparent !important;
+    color: var(--color-ink) !important;
+    font-family: var(--font-sans) !important;
+    font-size: var(--text-base) !important;
+    line-height: 1.4;
+    min-height: 42px !important;
+    padding: 0.45rem 0.8rem !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.k-input-button,
+.k-picker .k-button,
+.k-input .k-button,
+.k-button-solid-base,
+.k-dropdown .k-select,
+.k-datepicker .k-select,
+.k-datetimepicker .k-select {
+    background-color: var(--color-paper-2) !important;
+    background-image: none !important;
+    color: var(--color-ink) !important;
+    border: none !important;
+    border-left: 1px solid var(--color-border) !important;
+    min-width: 40px;
+}
+
+.k-input-button:hover,
+.k-button-solid-base:hover,
+.k-select:hover {
+    background-color: var(--color-primary-tint-10) !important;
+    color: var(--color-primary) !important;
+}
+
+.k-icon,
+.k-input-icon,
+.k-button-icon {
+    color: var(--color-ink-2) !important;
+}
+
+.k-picker.k-focus,
+.k-input.k-focus,
+.k-dropdown-wrap.k-state-focused,
+.k-picker-wrap.k-state-focused {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px var(--color-primary-tint-20) !important;
+}
+
+.rn-profile-avatar-frame {
+    width: 104px;
+    height: 104px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-primary);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-key-sm);
+    display: block;
+}
+
+.rn-completeness-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.rn-completeness-fill {
+    height: 100%;
+    background-color: var(--color-success);
+    border-radius: var(--radius-pill);
+    transition: width var(--transition-smooth);
+}
+
+.k-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    background-color: var(--color-paper-elevated) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-key-sm) !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.k-grid table {
+    width: 100% !important;
+}
+
+.k-grid-header,
+.k-grid-header .k-header,
+.k-grid .k-table-thead,
+.k-grid .k-table-th {
+    background-color: var(--color-paper-2) !important;
+    background-image: none !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-ink) !important;
+    font-weight: 700 !important;
+    font-size: var(--text-xs) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.72rem 0.8rem !important;
+    white-space: nowrap;
+}
+
+.k-grid-header .k-link {
+    color: var(--color-ink) !important;
+}
+
+.k-grid tbody tr,
+.k-grid .k-table-row {
+    background-color: var(--color-paper-elevated) !important;
+    color: var(--color-ink) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+}
+
+.k-grid tbody tr.k-alt,
+.k-grid .k-table-alt-row {
+    background-color: var(--color-paper) !important;
+}
+
+.k-grid tbody tr:hover,
+.k-grid tbody tr.k-state-hover,
+.k-grid .k-table-row:hover {
+    background-color: var(--color-primary-tint-10) !important;
+}
+
+.k-grid td,
+.k-grid .k-table-td {
+    border-color: var(--color-border) !important;
+    padding: 0.68rem 0.8rem !important;
+    vertical-align: middle;
+}
+
+.k-grid td .d-flex {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.k-grid-pager,
+.k-pager-wrap,
+.k-pager {
+    background-color: var(--color-paper-2) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--color-border) !important;
+    color: var(--color-ink) !important;
+    padding: 0.55rem 0.75rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.k-pager-numbers .k-link,
+.k-pager-nav {
+    color: var(--color-ink) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.k-pager-numbers .k-state-selected,
+.k-pager-numbers .k-selected {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+}
+
+.k-window {
+    background-color: var(--color-paper-elevated) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-key-lg) !important;
+    max-width: 95vw !important;
+}
+
+.k-window-titlebar {
+    background-color: var(--color-primary) !important;
+    background-image: none !important;
+    color: var(--color-on-primary) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    padding: 0.8rem 1.1rem !important;
+}
+
+.k-window-titlebar .k-window-action,
+.k-window-titlebar .k-icon {
+    color: var(--color-on-primary) !important;
+}
+
+.k-window-content {
+    background-color: var(--color-paper-elevated) !important;
+    color: var(--color-ink) !important;
+    padding: 1.2rem !important;
+    max-height: 82vh;
+    overflow-y: auto;
+}
+
+.k-list-container,
+.k-popup,
+.k-list,
+.k-calendar,
+.k-calendar-container,
+.k-timeselector,
+.k-time-list-container {
+    background-color: var(--color-paper-elevated) !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-ink) !important;
+    box-shadow: var(--shadow-key-md) !important;
+}
+
+.k-calendar .k-header,
+.k-calendar-header,
+.k-time-header,
+.k-time-footer,
+.k-action-buttons {
+    background-color: var(--color-paper-2) !important;
+    background-image: none !important;
+    color: var(--color-ink) !important;
+    border-color: var(--color-border) !important;
+}
+
+.k-calendar td,
+.k-calendar .k-link,
+.k-list-item,
+.k-list-optionlabel,
+.k-time-list .k-item {
+    color: var(--color-ink) !important;
+    background-color: transparent !important;
+}
+
+.k-list .k-item:hover,
+.k-list .k-item.k-state-hover,
+.k-list-item:hover,
+.k-list-item.k-hover,
+.k-list-optionlabel:hover,
+.k-calendar td:hover .k-link {
+    background-color: var(--color-primary-tint-10) !important;
+    color: var(--color-ink) !important;
+}
+
+.k-list .k-item.k-state-selected,
+.k-list-item.k-selected,
+.k-list-optionlabel.k-selected,
+.k-calendar td.k-state-selected .k-link,
+.k-calendar td.k-selected .k-link,
+.k-button-solid-primary {
+    background-color: var(--color-primary) !important;
+    background-image: none !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+}
+
+.k-slider-selection {
+    background-color: var(--color-primary) !important;
+}
+
+.k-slider .k-draghandle {
+    background-color: var(--color-accent) !important;
+    border-color: var(--color-ink) !important;
+}
+
+.k-notification-success {
+    background-color: var(--color-success) !important;
+    color: var(--color-on-success) !important;
+    border-color: var(--color-success) !important;
+}
+
+.k-notification-warning {
+    background-color: var(--color-warning) !important;
+    color: var(--color-on-warning) !important;
+    border-color: var(--color-warning) !important;
+}
+
+.k-notification-error {
+    background-color: var(--color-danger) !important;
+    color: var(--color-on-danger) !important;
+    border-color: var(--color-danger) !important;
+}

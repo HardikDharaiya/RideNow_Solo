@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <CustomAfterMicrosoftCommonTargets Condition="'$(CustomAfterMicrosoftCommonTargets)' != '' and $([System.String]::Copy('$(CustomAfterMicrosoftCommonTargets)').Contains('csdevkit'))"></CustomAfterMicrosoftCommonTargets>
+    <CustomBeforeMicrosoftCommonTargets Condition="'$(CustomBeforeMicrosoftCommonTargets)' != '' and $([System.String]::Copy('$(CustomBeforeMicrosoftCommonTargets)').Contains('csdevkit'))"></CustomBeforeMicrosoftCommonTargets>
+    <CustomAfterMicrosoftCommonProps Condition="'$(CustomAfterMicrosoftCommonProps)' != '' and $([System.String]::Copy('$(CustomAfterMicrosoftCommonProps)').Contains('csdevkit'))"></CustomAfterMicrosoftCommonProps>
+    <CustomBeforeMicrosoftCommonProps Condition="'$(CustomBeforeMicrosoftCommonProps)' != '' and $([System.String]::Copy('$(CustomBeforeMicrosoftCommonProps)').Contains('csdevkit'))"></CustomBeforeMicrosoftCommonProps>
+  </PropertyGroup>
+</Project>

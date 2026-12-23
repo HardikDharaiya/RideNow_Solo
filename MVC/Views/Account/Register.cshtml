@@ -1,0 +1,212 @@
+@{
+    ViewData["Title"] = "Create Your Driver Account";
+}
+
+<section class="container-editorial py-2 py-md-4">
+    <div class="row g-3 g-lg-4 align-items-stretch justify-content-center">
+        <div class="col-12 col-lg-4 gsap-hero-reveal rn-hide-compact">
+            <div class="rn-ticket-card h-100 p-4 justify-content-between">
+                <div>
+                    <span class="rn-badge rn-badge-accent mb-3">
+                        <i class="bi bi-card-checklist" aria-hidden="true"></i> Verified Driver Onboarding
+                    </span>
+                    <h1 class="h2 mb-3">Drive across Gujarat in minutes.</h1>
+                    <p class="text-muted-ink mb-4">
+                        Verify your Email address with a 6-digit OTP and register your Indian driving license once to unlock instant self-drive reservations across all 10 Gujarat hubs.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="rn-ticket-perforation"></div>
+                    <h3 class="h6 fw-bold mb-2">Driver Eligibility &amp; Security Policy</h3>
+                    <ul class="list-unstyled small d-grid gap-2 mb-0">
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-envelope-check-fill mt-1" aria-hidden="true"></i>
+                            <span>6-digit Email OTP verification protects your account and GST invoice delivery.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-person-check-fill mt-1" aria-hidden="true"></i>
+                            <span>Minimum age of 21 years at the time of vehicle pickup.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-credit-card-2-front-fill mt-1" aria-hidden="true"></i>
+                            <span>Valid 15-character Indian driving license (for example, GJ0520180012345).</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-receipt-cutoff mt-1" aria-hidden="true"></i>
+                            <span>Transparent 18% GST PDF tax invoices delivered to your inbox.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8 gsap-hero-reveal">
+            <div class="rn-card h-100 p-3 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h3 mb-0" id="lblRegisterHeading">Create your driver account</h2>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="rn-badge rn-badge-success d-none" id="lblRegOtpVerifiedBadge">
+                            <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Email Verified
+                        </span>
+                        <span class="rn-spec-chip">Email OTP &bull; Instant Activation</span>
+                    </div>
+                </div>
+
+                <div id="lblRegisterAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+                <div id="lblRegisterSuccess" class="alert alert-success d-none" role="status" aria-live="polite"></div>
+
+                <form id="frmRegister" novalidate="novalidate" aria-labelledby="lblRegisterHeading">
+                    <div class="row g-2 g-md-3">
+                        <div class="col-12 col-sm-6">
+                            <label for="txtFullName" class="rn-form-label" id="lblFullName">Full legal name</label>
+                            <input type="text"
+                                   id="txtFullName"
+                                   name="txtFullName"
+                                   class="rn-form-control"
+                                   placeholder="As printed on driving license"
+                                   maxlength="100"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtMobile" class="rn-form-label" id="lblMobile">Mobile number (10 digits)</label>
+                            <input type="tel"
+                                   id="txtMobile"
+                                   name="txtMobile"
+                                   class="rn-form-control"
+                                   placeholder="9876543210"
+                                   maxlength="10"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12">
+                            <div class="p-2 p-md-3 rounded border" style="background-color: var(--color-paper);">
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-8 col-md-8">
+                                        <label for="txtEmail" class="rn-form-label" id="lblEmail">Email address (OTP required)</label>
+                                        <input type="email"
+                                               id="txtEmail"
+                                               name="txtEmail"
+                                               class="rn-form-control"
+                                               placeholder="name@@example.com"
+                                               maxlength="150"
+                                               required="required" />
+                                    </div>
+                                    <div class="col-4 col-md-4 d-grid">
+                                        <button type="button" id="btnSendRegOtp" class="btn-rn-accent w-100">
+                                            <i class="bi bi-send" aria-hidden="true"></i>
+                                            <span id="lblBtnSendRegOtp">Send OTP</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-8 col-md-8">
+                                        <label for="txtRegOtp" class="rn-form-label" id="lblRegOtp">6-digit verification code</label>
+                                        <input type="text"
+                                               id="txtRegOtp"
+                                               name="txtRegOtp"
+                                               class="rn-form-control font-monospace"
+                                               placeholder="6-digit code"
+                                               inputmode="numeric"
+                                               autocomplete="one-time-code"
+                                               maxlength="6"
+                                               required="required" />
+                                    </div>
+                                    <div class="col-4 col-md-4 d-grid">
+                                        <button type="button" id="btnVerifyRegOtp" class="btn-rn-outline w-100">
+                                            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                            <span id="lblBtnVerifyRegOtp">Verify</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="small text-muted-ink mt-1 d-none" id="lblRegOtpTimer" aria-live="polite"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <label for="txtDateOfBirth" class="rn-form-label" id="lblDateOfBirth">Date of birth</label>
+                            <input type="text"
+                                   id="txtDateOfBirth"
+                                   name="txtDateOfBirth"
+                                   class="rn-form-control w-100"
+                                   placeholder="YYYY-MM-DD" />
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <label for="txtLicenseExpiry" class="rn-form-label" id="lblLicenseExpiry">License expiry</label>
+                            <input type="text"
+                                   id="txtLicenseExpiry"
+                                   name="txtLicenseExpiry"
+                                   class="rn-form-control w-100"
+                                   placeholder="YYYY-MM-DD" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtDrivingLicense" class="rn-form-label" id="lblDrivingLicense">Driving license number</label>
+                            <input type="text"
+                                   id="txtDrivingLicense"
+                                   name="txtDrivingLicense"
+                                   class="rn-form-control text-uppercase"
+                                   placeholder="GJ0520180012345"
+                                   maxlength="15" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtAddress" class="rn-form-label" id="lblAddress">Residential address</label>
+                            <input type="text"
+                                   id="txtAddress"
+                                   name="txtAddress"
+                                   class="rn-form-control"
+                                   placeholder="Street, city, and 6-digit PIN number"
+                                   maxlength="300" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtPassword" class="rn-form-label" id="lblPassword">Password</label>
+                            <input type="password"
+                                   id="txtPassword"
+                                   name="txtPassword"
+                                   class="rn-form-control"
+                                   placeholder="8+ chars, upper, lower, digit, special"
+                                   autocomplete="new-password"
+                                   maxlength="64"
+                                   required="required" />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="txtConfirmPassword" class="rn-form-label" id="lblConfirmPassword">Confirm password</label>
+                            <input type="password"
+                                   id="txtConfirmPassword"
+                                   name="txtConfirmPassword"
+                                   class="rn-form-control"
+                                   placeholder="Re-enter your password"
+                                   autocomplete="new-password"
+                                   maxlength="64"
+                                   required="required" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3 mt-md-4 d-grid">
+                        <button type="button" id="btnRegister" class="btn-rn-primary w-100">
+                            <i class="bi bi-person-check" aria-hidden="true"></i>
+                            <span id="lblBtnRegisterText">Create account and continue</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="rn-ticket-perforation my-3 my-md-4"></div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="small text-muted-ink">Already hold a RideNow account?</span>
+                    <a href="/Account/Login" id="lnkGoToLogin" class="btn-rn-outline">
+                        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                        <span>Sign in instead</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/RegisterPage.js" defer="defer"></script>
+}

@@ -1,0 +1,164 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Live Gujarat Fleet GPS Map & Telemetry";
+}
+
+<section aria-labelledby="lblFleetHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <span class="rn-badge rn-badge-secondary mb-1">
+                <i class="bi bi-broadcast-pin" aria-hidden="true"></i> Simulated OBD-II Telemetry (5s Redis Poll)
+            </span>
+            <h1 class="h2 mb-0" id="lblFleetHeading">Live Gujarat Fleet GPS Map &amp; Telemetry</h1>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="rn-spec-chip" id="lblTelemetrySyncStatus" aria-live="polite">Syncing live telemetry...</span>
+            <button type="button" id="btnCenterGujarat" class="btn-rn-outline">
+                <i class="bi bi-crosshair" aria-hidden="true"></i>
+                <span>Center Gujarat</span>
+            </button>
+            <button type="button" id="btnRefreshFleetNow" class="btn-rn-primary">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                <span>Refresh</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="rn-kpi-grid mb-3">
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Tracked Active Fleet</span>
+                <i class="bi bi-car-front-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiTrackedVehicles">0</div>
+            <span class="rn-spec-chip">Redis Live Position Hashes</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Vehicles In Transit</span>
+                <i class="bi bi-signpost-split-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiActiveCruisers">0</div>
+            <span class="rn-badge rn-badge-primary">Gujarat Highway Corridors</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Telemetry Alerts</span>
+                <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiAlertCount">0</div>
+            <span class="rn-badge rn-badge-warning">Speed / Fuel / Geofence</span>
+        </div>
+
+        <div class="rn-kpi-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-muted-ink fw-semibold">Average Fleet Fuel</span>
+                <i class="bi bi-fuel-pump-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="rn-kpi-value" id="lblKpiAvgFuel">0%</div>
+            <span class="rn-badge rn-badge-success">30s Partitioned Telemetry</span>
+        </div>
+    </div>
+
+    <div class="row g-3 g-lg-4 align-items-stretch">
+        <div class="col-12 col-xl-8">
+            <div class="rn-card p-3 h-100 d-flex flex-column">
+                <div class="row g-2 align-items-center justify-content-between mb-2">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <label for="cmbFleetStatusFilter" class="visually-hidden">Filter map markers by status</label>
+                        <input id="cmbFleetStatusFilter" class="w-100" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-8 d-flex flex-wrap justify-content-sm-end gap-1 small">
+                        <span class="rn-badge rn-badge-success">Available</span>
+                        <span class="rn-badge rn-badge-primary">In Transit / Rented</span>
+                        <span class="rn-badge rn-badge-warning">Maintenance</span>
+                        <span class="rn-badge rn-badge-danger">Alert Active</span>
+                    </div>
+                </div>
+
+                <div id="mapFleetLive"
+                     class="rn-fleet-map-canvas flex-grow-1"
+                     role="region"
+                     aria-label="Interactive Gujarat fleet GPS map powered by Leaflet and OpenStreetMap"></div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <div class="rn-ticket-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between" id="pnlVehicleDrawer">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                        <span class="fw-bold font-monospace" id="lblDrawerPlate">Select a vehicle</span>
+                        <span class="rn-badge rn-badge-success" id="lblDrawerStatusBadge">Standby</span>
+                    </div>
+                    <h2 class="h5 mb-1" id="lblDrawerVehicleTitle">Click any map marker</h2>
+                    <p class="small text-muted-ink mb-2" id="lblDrawerCity">Gujarat Corridor Telemetry Inspector</p>
+
+                    <div class="row g-2 small mb-2">
+                        <div class="col-6">
+                            <div class="p-2 rounded border">
+                                <span class="text-muted-ink d-block">Live Speed</span>
+                                <strong id="lblDrawerSpeed">0.0 km/h</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 rounded border">
+                                <span class="text-muted-ink d-block">Fuel / Battery</span>
+                                <strong id="lblDrawerFuel">100%</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 rounded border">
+                                <span class="text-muted-ink d-block">Odometer</span>
+                                <strong id="lblDrawerOdometer">0 km</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 rounded border">
+                                <span class="text-muted-ink d-block">Heading</span>
+                                <strong id="lblDrawerHeading">0 deg</strong>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-2 rounded border d-flex justify-content-between">
+                                <span class="text-muted-ink">GPS Coordinates</span>
+                                <strong class="font-monospace" id="lblDrawerCoords">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rn-ticket-perforation my-2"></div>
+
+                    <h3 class="h6 fw-bold mb-2">Trigger Demo Telemetry Alert (RabbitMQ)</h3>
+                    <div class="row g-2 align-items-center mb-2">
+                        <div class="col-7">
+                            <label for="cmbDemoAlertType" class="visually-hidden">Select anomaly alert type</label>
+                            <input id="cmbDemoAlertType" class="w-100" />
+                        </div>
+                        <div class="col-5 d-grid">
+                            <button type="button" id="btnTriggerDemoAlert" class="btn-rn-danger w-100">
+                                <i class="bi bi-lightning-fill" aria-hidden="true"></i>
+                                <span>Trigger</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rn-ticket-perforation my-2"></div>
+
+                    <h3 class="h6 fw-bold mb-2">Active Highway Cruisers</h3>
+                    <div id="lstFleetVehicles" class="d-grid gap-1" style="max-height: 175px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="small text-muted-ink mt-2 pt-2 border-top d-flex justify-content-between">
+                    <span>Last ping:</span>
+                    <span id="lblDrawerUpdated">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/FleetMapPage.js" defer="defer"></script>
+}

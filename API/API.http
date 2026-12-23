@@ -1,0 +1,194 @@
+@ApiHost = https://localhost:7101
+
+### 1. [Auth] Admin Login (Click "Send Request" FIRST to auto-populate @AccessToken & @RefreshToken)
+# @name adminLogin
+POST {{ApiHost}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@ridenow.in",
+  "password": "Admin@RideNow2026"
+}
+
+### 2. [Auth] Customer Login (Auto-populates @CustomerToken)
+# @name customerLogin
+POST {{ApiHost}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "aarav.patel@ridenow.in",
+  "password": "Customer@RideNow2026"
+}
+
+@AccessToken = {{adminLogin.response.body.data.accessToken}}
+@RefreshToken = {{adminLogin.response.body.data.refreshToken}}
+@CustomerToken = {{customerLogin.response.body.data.accessToken}}
+
+### 3. [Lookup] Health Check, Active Cities & Popular Vehicles Leaderboard
+GET {{ApiHost}}/api/lookup/health
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/lookup/cities
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/lookup/popular-vehicles?count=5
+Accept: application/json
+
+### 4. [Swagger] OpenAPI Specification (All 19 Controllers)
+GET {{ApiHost}}/swagger/v1/swagger.json
+Accept: application/json
+
+### 5. [Auth] Send 6-Digit SignUp OTP via Gmail SMTP
+POST {{ApiHost}}/api/auth/send-otp
+Content-Type: application/json
+
+{
+  "email": "driver.demo@example.com",
+  "purpose": "SignUp"
+}
+
+### 6. [Auth] Verify 6-Digit OTP
+POST {{ApiHost}}/api/auth/verify-otp
+Content-Type: application/json
+
+{
+  "email": "driver.demo@example.com",
+  "purpose": "SignUp",
+  "otpCode": "123456"
+}
+
+### 7. [Profile] Read Authenticated Customer Profile & Send Change-Password OTP
+GET {{ApiHost}}/api/profile
+Authorization: Bearer {{CustomerToken}}
+
+###
+POST {{ApiHost}}/api/profile/send-password-otp
+Authorization: Bearer {{CustomerToken}}
+
+### 8. [Category & Location] Cached Master Lists
+GET {{ApiHost}}/api/category
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/location?city=Surat
+Accept: application/json
+
+### 9. [Vehicle] Server-Paged Inventory & Single Vehicle Detail
+GET {{ApiHost}}/api/vehicle?page=1&pageSize=10&sortField=dailyRate&sortDir=asc
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/vehicle/17
+Accept: application/json
+
+### 10. [Search] Elasticsearch Fuzzy Search, Facets & Autocomplete
+GET {{ApiHost}}/api/search/vehicles?q=Hyndai%20Creta&page=1&pageSize=9
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/search/suggest?prefix=Inn&limit=6
+Accept: application/json
+
+### 11. [Pricing & Policy] Live GST Price Quote, Rate Cards & Policies
+POST {{ApiHost}}/api/pricing/quote
+Content-Type: application/json
+
+{
+  "vehicleId": 17,
+  "pickupTimestamp": "2027-07-10T09:00:00Z",
+  "returnTimestamp": "2027-07-12T09:00:00Z",
+  "rentalType": "Daily",
+  "promoCode": "GUJARAT10",
+  "extrasAmount": 450
+}
+
+###
+GET {{ApiHost}}/api/pricing/ratecards
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/policy
+Accept: application/json
+
+### 12. [Booking] Customer Reservations & Admin All-Bookings Ledger
+GET {{ApiHost}}/api/booking/my?page=1&pageSize=5
+Authorization: Bearer {{CustomerToken}}
+
+###
+GET {{ApiHost}}/api/booking/all?page=1&pageSize=10
+Authorization: Bearer {{AccessToken}}
+
+### 13. [Payment] Receipt JSON & Rule 46 GST PDF Invoice Download
+GET {{ApiHost}}/api/payment/receipt/1
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/payment/receipt/1/pdf
+Authorization: Bearer {{AccessToken}}
+Accept: application/pdf
+
+### 14. [Maintenance] Plans, Automated Due Alerts & Workshop Jobs
+GET {{ApiHost}}/api/maintenance/plans
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/maintenance/due
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/maintenance/jobs?page=1&pageSize=10
+Authorization: Bearer {{AccessToken}}
+
+### 15. [Inspection] GIN JSONB Damage Logs
+GET {{ApiHost}}/api/inspection?page=1&pageSize=10
+Authorization: Bearer {{AccessToken}}
+
+### 16. [Fleet] Live Telemetry Coordinates & Route Trail
+GET {{ApiHost}}/api/fleet/live
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/fleet/1/trail?limit=20
+Authorization: Bearer {{AccessToken}}
+
+### 17. [Notification] Unread Count & Paged Alert Center
+GET {{ApiHost}}/api/notification/unread-count
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/notification?page=1&pageSize=10
+Authorization: Bearer {{AccessToken}}
+
+### 18. [Review] Recent Verified Testimonials & Vehicle Reviews
+GET {{ApiHost}}/api/review/recent?limit=6
+Accept: application/json
+
+###
+GET {{ApiHost}}/api/review/vehicle/1
+Accept: application/json
+
+### 19. [Dashboard, Report & AI] Parallel Summary, OLAP Reports & 14-Day Forecast
+GET {{ApiHost}}/api/dashboard/summary
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/report/revenue?startDate=2024-11-01&endDate=2026-11-30
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/report/utilization
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/report/operating-cost?startDate=2024-11-01&endDate=2026-11-30
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/ai/forecast/3?horizonDays=14
+Authorization: Bearer {{AccessToken}}
+
+###
+GET {{ApiHost}}/api/ai/insights?page=1&pageSize=10
+Authorization: Bearer {{AccessToken}}

@@ -1,0 +1,173 @@
+@{
+    ViewData["Title"] = "Vehicle Specifications & Live Price Quote";
+    var vehicleId = ViewData["VehicleId"]?.ToString() ?? "1";
+}
+
+<section class="container-editorial py-3 py-md-4" id="secVehicleDetails" data-vehicle-id="@vehicleId">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <a href="/Catalog/Index" class="btn-rn-outline" id="lnkBackToCatalog">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Back to Fleet Catalog</span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <span class="rn-badge rn-badge-secondary" id="lblDetailCategoryBadge">Category</span>
+            <span class="rn-badge rn-badge-success" id="lblDetailStatusBadge">Available</span>
+        </div>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+        <div class="col-12 col-lg-7">
+            <div class="rn-card p-3 p-md-4 mb-3 mb-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+                    <div>
+                        <h1 class="h2 mb-1" id="lblVehicleTitle">Loading vehicle...</h1>
+                        <p class="text-muted-ink small mb-0" id="lblVehicleSubtitle"></p>
+                    </div>
+                    <div class="text-end">
+                        <span class="rn-spec-chip" id="lblRatingChip">
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            <span id="lblAvgRatingText">5.0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="swiper rounded border mb-3" id="swpVehicleGallery">
+                    <div class="swiper-wrapper" id="lstGallerySlides"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+
+                <h2 class="h6 fw-bold mb-2">Technical Specifications</h2>
+                <div id="lstSpecChips" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+                <h2 class="h6 fw-bold mb-2">Included Cabin &amp; Safety Features</h2>
+                <div id="lstFeatureBadges" class="d-flex flex-wrap gap-2 mb-2"></div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="row g-2 g-md-3 small">
+                    <div class="col-6 col-md-3">
+                        <span class="text-muted-ink d-block">Hourly Rate</span>
+                        <strong id="lblRateHourly">INR 0.00</strong>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="text-muted-ink d-block">Daily Rate</span>
+                        <strong id="lblRateDaily">INR 0.00</strong>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="text-muted-ink d-block">Weekly Rate</span>
+                        <strong id="lblRateWeekly">INR 0.00</strong>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <span class="text-muted-ink d-block">Included Distance</span>
+                        <strong id="lblIncludedKm">250 km/day</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rn-card p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h5 fw-bold mb-0" id="lblReviewsHeading">Verified Customer Reviews</h2>
+                    <span class="rn-spec-chip" id="lblReviewCountBadge">0 reviews</span>
+                </div>
+                <div id="lstVehicleReviews" class="d-grid gap-2"></div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="rn-ticket-card p-3 p-md-4 sticky-lg-top" style="top: 84px;">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <span class="rn-badge rn-badge-accent">
+                        <i class="bi bi-calculator" aria-hidden="true"></i> Live GST Price Estimator
+                    </span>
+                    <span class="small font-monospace" id="lblPlateBadge">GJ-05</span>
+                </div>
+                <h2 class="h4 mb-3">Calculate Your Rental Quote</h2>
+
+                <div id="lblQuoteAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+                <div class="mb-3">
+                    <span class="rn-form-label">Rental duration tier</span>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input rdo-rental-tier" type="radio" name="rdoRentalTier" id="rdoDaily" value="Daily" checked="checked" />
+                            <label class="form-check-label small fw-semibold" for="rdoDaily">Daily</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input rdo-rental-tier" type="radio" name="rdoRentalTier" id="rdoHourly" value="Hourly" />
+                            <label class="form-check-label small fw-semibold" for="rdoHourly">Hourly (&lt;24h)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input rdo-rental-tier" type="radio" name="rdoRentalTier" id="rdoLongTerm" value="LongTerm" />
+                            <label class="form-check-label small fw-semibold" for="rdoLongTerm">Weekly / Long-Term</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 g-md-3 mb-3">
+                    <div class="col-12 col-sm-6 col-lg-12">
+                        <label for="txtQuotePickup" class="rn-form-label" id="lblQuotePickup">Pickup date &amp; time</label>
+                        <input id="txtQuotePickup" class="w-100" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-12">
+                        <label for="txtQuoteReturn" class="rn-form-label" id="lblQuoteReturn">Return date &amp; time</label>
+                        <input id="txtQuoteReturn" class="w-100" />
+                    </div>
+                    <div class="col-12">
+                        <label for="txtPromoCode" class="rn-form-label" id="lblPromoCode">Promotional code (optional)</label>
+                        <div class="d-flex gap-2">
+                            <input type="text"
+                                   id="txtPromoCode"
+                                   class="rn-form-control text-uppercase"
+                                   placeholder="GUJARAT10 or SURATFIRST"
+                                   maxlength="30" />
+                            <button type="button" id="btnRecalculateQuote" class="btn-rn-outline">Apply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="d-grid gap-2 small mb-3">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Duration</span>
+                        <strong id="lblQuoteDuration">2 days (48 hrs)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Base rental (<span id="lblQuoteMultiplier">1.00x</span>)</span>
+                        <strong id="lblQuoteAdjustedBase">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Promotional discount</span>
+                        <strong id="lblQuoteDiscount">- INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">CGST (9%) + SGST (9%)</span>
+                        <strong id="lblQuoteGst">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-muted-ink">Refundable security deposit</span>
+                        <strong id="lblQuoteDeposit">INR 0.00</strong>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="d-flex justify-content-between align-items-baseline mb-3">
+                    <span class="fw-bold">Estimated Grand Total</span>
+                    <span class="h4 fw-bold mb-0" id="lblQuoteGrandTotal">INR 0.00</span>
+                </div>
+
+                <button type="button" id="btnProceedToWizard" class="btn-rn-primary w-100">
+                    <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                    <span>Continue to 4-step booking wizard</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/VehicleDetailsPage.js" defer="defer"></script>
+}

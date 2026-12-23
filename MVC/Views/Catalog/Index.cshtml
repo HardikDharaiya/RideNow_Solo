@@ -1,0 +1,186 @@
+@{
+    ViewData["Title"] = "Explore & Compare Gujarat Rental Fleet";
+}
+
+<section class="rn-hero-section mb-3 mb-md-4">
+    <div class="container-editorial">
+        <div class="row g-2 g-md-3 align-items-end">
+            <div class="col-12 col-lg-7 gsap-hero-reveal">
+                <span class="rn-badge rn-badge-accent mb-2">
+                    <i class="bi bi-search" aria-hidden="true"></i> Elasticsearch 8.3.2 Smart Catalog
+                </span>
+                <h1 class="h2 mb-1" id="lblCatalogHeroTitle">Find your inspected Gujarat highway ride.</h1>
+                <p class="text-muted-ink small mb-0">
+                    Compare economy hatchbacks, executive saloons, 4WD SUVs, and 7-seater touring vans with live availability and 18% GST pricing.
+                </p>
+            </div>
+            <div class="col-12 col-lg-5 text-lg-end gsap-hero-reveal">
+                <span class="rn-spec-chip" id="lblSearchEngineBadge">
+                    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Typo-Tolerant Search Active
+                </span>
+            </div>
+        </div>
+
+        <div class="rn-card p-3 p-md-4 mt-2 mt-md-3 gsap-hero-reveal">
+            <div class="row g-2 g-md-3 align-items-end">
+                <div class="col-12 col-lg-4 position-relative">
+                    <label for="txtSearchQuery" class="rn-form-label" id="lblSearchQuery">Keyword or model (typo-tolerant)</label>
+                    <input type="search"
+                           id="txtSearchQuery"
+                           class="rn-form-control"
+                           placeholder="Try: Creta, Innova, Electric, Surat..."
+                           autocomplete="off" />
+                    <div id="lstAutocompleteSuggestions"
+                         class="rn-card p-2 position-absolute w-100 mt-1 d-none"
+                         style="z-index: 1040;"
+                         role="listbox"
+                         aria-label="Autocomplete suggestions"></div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <span class="rn-form-label" id="lblCatalogHubPicker">Gujarat city &amp; pickup hub</span>
+                    <div id="clpCatalogHub"></div>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label for="cmbSortBy" class="rn-form-label" id="lblSortBy">Sort results by</label>
+                    <input id="cmbSortBy" class="w-100" />
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <label for="txtPickupDateTime" class="rn-form-label" id="lblPickupDateTime">Pickup date &amp; time</label>
+                    <input id="txtPickupDateTime" class="w-100" />
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <label for="txtReturnDateTime" class="rn-form-label" id="lblReturnDateTime">Return date &amp; time</label>
+                    <input id="txtReturnDateTime" class="w-100" />
+                </div>
+
+                <div class="col-12 col-lg-4 d-flex gap-2">
+                    <button type="button" id="btnSearchCatalog" class="btn-rn-primary flex-grow-1">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <span>Search available cars</span>
+                    </button>
+                    <button type="button" id="btnResetFilters" class="btn-rn-outline px-3" title="Reset all filters" aria-label="Reset all filters">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container-editorial pb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <button type="button"
+                    id="btnToggleCatalogFilters"
+                    class="btn-rn-outline rn-filter-collapse-toggle"
+                    aria-expanded="false"
+                    aria-controls="pnlCatalogFacetBody">
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+                <span>Filters &amp; Budget</span>
+            </button>
+            <span class="rn-badge rn-badge-primary" id="lblTotalMatchesBadge">0 cars</span>
+        </div>
+
+        <div class="rn-view-toggle" role="group" aria-label="Catalog card layout mode">
+            <button type="button" class="rn-view-toggle-btn active" id="btnCatalogViewGrid" aria-pressed="true" title="Compact Grid View">
+                <i class="bi bi-grid-fill" aria-hidden="true"></i><span>Grid</span>
+            </button>
+            <button type="button" class="rn-view-toggle-btn" id="btnCatalogViewList" aria-pressed="false" title="Detailed List View">
+                <i class="bi bi-view-stacked" aria-hidden="true"></i><span>List</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+        <aside class="col-12 col-lg-3" aria-label="Vehicle facet filters">
+            <div id="pnlCatalogFacetBody" class="rn-card p-3 p-md-4 rn-collapsible-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0" id="lblFacetSidebarTitle">Refine Fleet</h2>
+                    <span class="rn-spec-chip">Live Facets</span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="rn-form-label" id="lblPriceSliderLabel">
+                        Daily rate: <span id="lblPriceRangeDisplay" class="fw-bold">INR 1,000 - INR 6,500</span>
+                    </label>
+                    <div class="px-2 pt-2 pb-1">
+                        <div id="rngPriceSlider" class="w-100">
+                            <input />
+                            <input />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold mb-2">Vehicle Category</h3>
+                    <div id="lstCategoryFacets" class="d-grid gap-2 small"></div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold mb-2">Transmission</h3>
+                    <div id="lstTransmissionFacets" class="d-grid gap-2 small"></div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold mb-2">Fuel &amp; Powertrain</h3>
+                    <div id="lstFuelFacets" class="d-grid gap-2 small"></div>
+                </div>
+
+                <div class="rn-ticket-perforation my-3"></div>
+
+                <div>
+                    <label for="cmbMinSeats" class="rn-form-label" id="lblMinSeats">Minimum seating capacity</label>
+                    <input id="cmbMinSeats" class="w-100" />
+                </div>
+            </div>
+        </aside>
+
+        <div class="col-12 col-lg-9">
+            <div id="lstSkeletonLoader" class="row g-3 d-none" aria-hidden="true">
+                <div class="col-6 col-md-6 col-xl-4"><div class="skeleton-box" style="height:260px;"></div></div>
+                <div class="col-6 col-md-6 col-xl-4"><div class="skeleton-box" style="height:260px;"></div></div>
+                <div class="col-6 col-md-6 col-xl-4"><div class="skeleton-box" style="height:260px;"></div></div>
+            </div>
+
+            <div id="lblEmptyCatalogState" class="rn-card p-4 p-md-5 text-center d-none">
+                <i class="bi bi-car-front fs-1 text-muted-ink mb-2 d-block" aria-hidden="true"></i>
+                <h3 class="h4 mb-2">No matching vehicles available for the selected filters</h3>
+                <p class="text-muted-ink mb-3">
+                    Try broadening your daily price range, clearing a category filter, or selecting another Gujarat city hub.
+                </p>
+                <button type="button" id="btnEmptyResetFilters" class="btn-rn-primary">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    <span>Show all available vehicles</span>
+                </button>
+            </div>
+
+            <div id="lstVehicleCards" class="row g-3 rn-vehicle-grid-container rn-mode-grid" aria-live="polite"></div>
+
+            <div id="lstCatalogPager" class="d-flex flex-wrap justify-content-between align-items-center mt-4 gap-2">
+                <span id="lblPageSummary" class="small text-muted-ink"></span>
+                <div class="d-flex gap-2">
+                    <button type="button" id="btnPrevPage" class="btn-rn-outline" disabled="disabled">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i><span>Previous</span>
+                    </button>
+                    <button type="button" id="btnNextPage" class="btn-rn-outline" disabled="disabled">
+                        <span>Next</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/CatalogPage.js" defer="defer"></script>
+}

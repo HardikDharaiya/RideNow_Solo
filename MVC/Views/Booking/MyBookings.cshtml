@@ -1,0 +1,187 @@
+@{
+    ViewData["Title"] = "My Reservations, Extensions & Cancellations";
+}
+
+<section class="container-editorial py-2 py-md-4">
+    <div class="row g-2 g-md-3 align-items-end justify-content-between mb-3">
+        <div class="col-12 col-lg-5">
+            <span class="rn-badge rn-badge-primary mb-1">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i> Driver Reservation Ledger
+            </span>
+            <h1 class="h2 mb-0" id="lblMyBookingsHeading">My Reservations &amp; GST Invoices</h1>
+        </div>
+        <div class="col-12 col-lg-7">
+            <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                <div style="min-width: 185px; flex: 1 1 185px; max-width: 240px;">
+                    <label for="cmbStatusFilter" class="visually-hidden">Filter reservations by status</label>
+                    <input id="cmbStatusFilter" class="w-100" />
+                </div>
+                <div class="rn-view-toggle" role="group" aria-label="Reservations layout mode">
+                    <button type="button" class="rn-view-toggle-btn" id="btnMyBookingsGrid" aria-pressed="false" title="Compact Grid View">
+                        <i class="bi bi-grid-fill" aria-hidden="true"></i><span>Grid</span>
+                    </button>
+                    <button type="button" class="rn-view-toggle-btn active" id="btnMyBookingsList" aria-pressed="true" title="Detailed List View">
+                        <i class="bi bi-view-stacked" aria-hidden="true"></i><span>List</span>
+                    </button>
+                </div>
+                <a href="/Catalog/Index" class="btn-rn-primary" id="lnkBookNewCar">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                    <span>Book vehicle</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="lblMyBookingsAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+    <div id="lblMyBookingsEmpty" class="rn-card p-4 p-md-5 text-center d-none">
+        <i class="bi bi-calendar2-x fs-1 text-muted-ink mb-2 d-block" aria-hidden="true"></i>
+        <h2 class="h4 mb-2">No reservations found under this filter</h2>
+        <p class="text-muted-ink mb-3">
+            Explore our 40-vehicle Gujarat fleet to book your next hourly, daily, or long-term highway trip.
+        </p>
+        <a href="/Catalog/Index" class="btn-rn-primary">Explore Fleet Catalog</a>
+    </div>
+
+    <div id="lstMyBookingCards" class="row g-2 g-md-3 rn-vehicle-grid-container rn-mode-list" aria-live="polite"></div>
+
+    <div id="lstMyBookingsPager" class="d-flex flex-wrap justify-content-between align-items-center mt-3 mt-md-4 gap-2">
+        <span id="lblMyBookingsPageInfo" class="small text-muted-ink"></span>
+        <div class="d-flex gap-2">
+            <button type="button" id="btnPrevMyBookings" class="btn-rn-outline" disabled="disabled">Previous</button>
+            <button type="button" id="btnNextMyBookings" class="btn-rn-outline" disabled="disabled">Next</button>
+        </div>
+    </div>
+
+    <div id="wndExtendBooking" class="d-none">
+        <div id="lblExtendAlert" class="alert alert-danger d-none" role="alert"></div>
+        <form id="frmExtendBooking" novalidate="novalidate">
+            <input type="hidden" id="txtExtendBookingId" value="0" />
+
+            <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6">
+                    <label for="txtCurrentReturnReadonly" class="rn-form-label">Current scheduled return</label>
+                    <input type="text" id="txtCurrentReturnReadonly" class="rn-form-control" readonly="readonly" disabled="disabled" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label for="txtNewReturnDateTime" class="rn-form-label">New return date &amp; time</label>
+                    <input id="txtNewReturnDateTime" class="w-100" />
+                </div>
+            </div>
+
+            <div class="p-3 rounded border mb-3" style="background-color: var(--color-paper);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="rn-badge rn-badge-secondary">Extension GST Breakdown</span>
+                    <span class="small font-monospace" id="lblExtDurationSummary">+1 day</span>
+                </div>
+                <div class="d-grid gap-1 small">
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted-ink">Previous settled invoice total</span>
+                        <strong id="lblExtPrevTotal">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted-ink">New extended trip total (incl. 18% GST)</span>
+                        <strong id="lblExtNewTotal">INR 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted-ink">Additional 9% CGST + 9% SGST</span>
+                        <strong id="lblExtDeltaGst">INR 0.00</strong>
+                    </div>
+                </div>
+                <div class="rn-ticket-perforation my-2"></div>
+                <div class="d-flex justify-content-between align-items-baseline">
+                    <span class="fw-bold">Additional Payable Now</span>
+                    <span class="h5 fw-bold mb-0" style="color: var(--color-primary);" id="lblExtPayableNow">INR 0.00</span>
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <span class="rn-form-label">Pay extension difference via</span>
+                <div class="row g-2">
+                    <div class="col-4">
+                        <label class="rn-gateway-option w-100 px-2" for="rdoExtUpi">
+                            <input class="form-check-input mt-0 rdo-ext-gateway" type="radio" name="rdoExtGateway" id="rdoExtUpi" value="UPI" checked="checked" />
+                            <span class="fw-bold small">UPI</span>
+                        </label>
+                    </div>
+                    <div class="col-4">
+                        <label class="rn-gateway-option w-100 px-2" for="rdoExtCard">
+                            <input class="form-check-input mt-0 rdo-ext-gateway" type="radio" name="rdoExtGateway" id="rdoExtCard" value="Card" />
+                            <span class="fw-bold small">Card</span>
+                        </label>
+                    </div>
+                    <div class="col-4">
+                        <label class="rn-gateway-option w-100 px-2" for="rdoExtWallet">
+                            <input class="form-check-input mt-0 rdo-ext-gateway" type="radio" name="rdoExtGateway" id="rdoExtWallet" value="Wallet" />
+                            <span class="fw-bold small">Wallet</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pnlExtGatewayUpi" class="p-2 rounded border mb-3">
+                <label for="txtExtUpiId" class="rn-form-label small">UPI ID (VPA)</label>
+                <input type="text" id="txtExtUpiId" class="rn-form-control" placeholder="aarav.patel@@okaxis" value="aarav.patel@@okaxis" />
+            </div>
+
+            <div id="pnlExtGatewayCard" class="p-2 rounded border mb-3 d-none">
+                <div class="row g-2">
+                    <div class="col-12 col-sm-6">
+                        <label for="txtExtCardNumber" class="rn-form-label small">Card number (Luhn verified)</label>
+                        <input type="text" id="txtExtCardNumber" class="rn-form-control font-monospace" placeholder="4111111111111111" value="4111111111111111" maxlength="19" />
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <label for="txtExtCardExpiry" class="rn-form-label small">MM/YY</label>
+                        <input type="text" id="txtExtCardExpiry" class="rn-form-control" placeholder="08/29" value="08/29" maxlength="5" />
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <label for="txtExtCardCvv" class="rn-form-label small">CVV</label>
+                        <input type="password" id="txtExtCardCvv" class="rn-form-control" placeholder="123" value="123" maxlength="4" />
+                    </div>
+                </div>
+            </div>
+
+            <div id="pnlExtGatewayWallet" class="p-2 rounded border mb-3 d-none">
+                <span class="small"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i><strong>RideNow Mobility Wallet:</strong> Instant extension settlement &amp; updated GST receipt.</span>
+            </div>
+
+            <div class="mt-3 d-flex justify-content-end gap-2">
+                <button type="button" id="btnCancelExtendModal" class="btn-rn-outline">Cancel</button>
+                <button type="button" id="btnConfirmExtend" class="btn-rn-primary">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    <span id="lblBtnConfirmExtend">Pay Difference &amp; Extend</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="wndSubmitReview" class="d-none">
+        <div id="lblReviewModalAlert" class="alert alert-danger d-none" role="alert"></div>
+        <form id="frmSubmitReview" novalidate="novalidate">
+            <input type="hidden" id="txtReviewBookingId" value="0" />
+            <input type="hidden" id="txtReviewVehicleId" value="0" />
+            <div class="mb-3">
+                <label for="cmbReviewRating" class="rn-form-label">Overall trip rating (1 to 5 stars)</label>
+                <input id="cmbReviewRating" class="w-100" />
+            </div>
+            <div class="mb-3">
+                <label for="txtReviewComment" class="rn-form-label">Your review of the vehicle and hub handover</label>
+                <textarea id="txtReviewComment"
+                          name="txtReviewComment"
+                          rows="4"
+                          class="rn-form-control"
+                          placeholder="Share your feedback on cabin cleanliness, highway comfort, and pickup speed..."
+                          maxlength="600"
+                          required="required"></textarea>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <button type="button" id="btnCancelReviewModal" class="btn-rn-outline">Cancel</button>
+                <button type="button" id="btnSaveReview" class="btn-rn-primary">Submit review</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/MyBookingsPage.js" defer="defer"></script>
+}

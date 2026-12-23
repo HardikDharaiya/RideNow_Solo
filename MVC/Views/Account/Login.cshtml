@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = "Sign In to RideNow";
+}
+
+<section class="container-editorial py-2 py-md-4">
+    <div class="row g-3 g-lg-4 align-items-stretch justify-content-center">
+        <div class="col-12 col-lg-5 gsap-hero-reveal rn-hide-compact">
+            <div class="rn-ticket-card h-100 p-4 p-md-5 justify-content-between">
+                <div>
+                    <span class="rn-badge rn-badge-accent mb-3">
+                        <i class="bi bi-key-fill" aria-hidden="true"></i> Driver &amp; Fleet Access
+                    </span>
+                    <h1 class="h2 mb-3">Your Gujarat highway pass awaits.</h1>
+                    <p class="text-muted-ink mb-4">
+                        Sign in with your registered Email address to reserve inspected vehicles across Surat, Ahmedabad, Vadodara, Rajkot, and Gandhinagar with instant 18% GST tax invoices.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="rn-ticket-perforation"></div>
+                    <div class="d-grid gap-2 small">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Zero double-booking guarantee with 10-minute checkout hold</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>Flexible hourly, daily, and long-term corporate rates</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                            <span>Protected by 5-attempt account lockout and Gmail OTP recovery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 gsap-hero-reveal">
+            <div class="rn-card h-100 p-3 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h3 mb-0" id="lblLoginHeading">Sign in to your account</h2>
+                    <span class="rn-spec-chip">Secure Bearer Session</span>
+                </div>
+
+                <div id="lblLoginAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+                <form id="frmLogin" novalidate="novalidate" aria-labelledby="lblLoginHeading">
+                    <div class="mb-3">
+                        <label for="txtEmail" class="rn-form-label" id="lblEmail">Email address</label>
+                        <input type="email"
+                               id="txtEmail"
+                               name="txtEmail"
+                               class="rn-form-control"
+                               placeholder="name@@ridenow.in"
+                               autocomplete="username"
+                               maxlength="150"
+                               required="required" />
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label for="txtPassword" class="rn-form-label" id="lblPassword">Password</label>
+                            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="btnTogglePassword">
+                                Show password
+                            </button>
+                        </div>
+                        <input type="password"
+                               id="txtPassword"
+                               name="txtPassword"
+                               class="rn-form-control"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               maxlength="64"
+                               required="required" />
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 mb-md-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chkRememberEmail" />
+                            <label class="form-check-label small" for="chkRememberEmail" id="lblRememberEmail">
+                                Remember my Email address
+                            </label>
+                        </div>
+                        <a href="/Account/ForgotPassword" id="lnkForgotPassword" class="small fw-semibold">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="button" id="btnLogin" class="btn-rn-primary w-100">
+                            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                            <span id="lblBtnLoginText">Sign in</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="rn-ticket-perforation my-3 my-md-4"></div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="small text-muted-ink">New to RideNow Gujarat?</span>
+                    <a href="/Account/Register" id="lnkGoToRegister" class="btn-rn-outline">
+                        <i class="bi bi-person-plus" aria-hidden="true"></i>
+                        <span>Create driver account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/LoginPage.js" defer="defer"></script>
+}

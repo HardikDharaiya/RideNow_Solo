@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "Gujarat Car Rental & Fleet Mobility";
+}
+
+<section class="rn-hero-section">
+    <div class="container-editorial py-2 py-md-4">
+        <div class="row g-3 g-lg-4 align-items-center">
+            <div class="col-12 col-lg-7 gsap-hero-reveal">
+                <span class="rn-badge rn-badge-accent mb-2 mb-md-3">
+                    <i class="bi bi-compass-fill" aria-hidden="true"></i> Surat &bull; Ahmedabad &bull; Vadodara &bull; Rajkot &bull; Gandhinagar
+                </span>
+                <h1 class="mb-2 mb-md-3" id="lblLandingHeroTitle">Drive Gujarat on your own schedule.</h1>
+                <p class="text-muted-ink mb-3 mb-md-4">
+                    Reserve 12-point inspected hatchbacks, executive saloons, 4WD SUVs, and group touring vans with transparent 18% GST billing, zero double-booking protection, and instant hub pickup.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mb-3 mb-md-4">
+                    <a href="/Catalog/Index" class="btn-rn-primary" id="lnkHeroExploreFleet">
+                        <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                        <span>Explore 40-Vehicle Fleet</span>
+                    </a>
+                    <a href="/Account/Register" class="btn-rn-outline" id="lnkHeroCreatePass">
+                        <i class="bi bi-person-plus" aria-hidden="true"></i>
+                        <span>Create Driver Account</span>
+                    </a>
+                </div>
+
+                <div class="row g-2 g-md-3 pt-1">
+                    <div class="col-6 col-sm-3">
+                        <div class="p-2 p-md-3 rounded border" style="background-color: var(--color-paper-elevated);">
+                            <div class="h4 font-display fw-bold mb-0" id="lblHeroVehicles">40</div>
+                            <span class="small text-muted-ink">Inspected Cars</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="p-2 p-md-3 rounded border" style="background-color: var(--color-paper-elevated);">
+                            <div class="h4 font-display fw-bold mb-0" id="lblHeroHubs">10</div>
+                            <span class="small text-muted-ink">Gujarat Hubs</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="p-2 p-md-3 rounded border" style="background-color: var(--color-paper-elevated);">
+                            <div class="h4 font-display fw-bold mb-0" id="lblHeroTrips">5,050+</div>
+                            <span class="small text-muted-ink">Completed Trips</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="p-2 p-md-3 rounded border" style="background-color: var(--color-paper-elevated);">
+                            <div class="h4 font-display fw-bold mb-0" id="lblHeroRating">4.9</div>
+                            <span class="small text-muted-ink">Driver Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 gsap-hero-reveal">
+                <div class="rn-ticket-card p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <span class="rn-badge rn-badge-primary">Instant Availability Search</span>
+                        <span class="small font-monospace text-muted-ink">NH-48 / NE-1</span>
+                    </div>
+                    <h2 class="h4 mb-3">Find Your Ride in Seconds</h2>
+
+                    <div class="d-grid gap-2 gap-md-3">
+                        <div>
+                            <label for="txtHomeSearch" class="rn-form-label" id="lblHomeSearch">Brand, model, or fuel type</label>
+                            <input type="search"
+                                   id="txtHomeSearch"
+                                   class="rn-form-control"
+                                   placeholder="Try: Creta, Innova, Electric, Hybrid" />
+                        </div>
+
+                        <div>
+                            <span class="rn-form-label" id="lblHomeHubPicker">Gujarat city &amp; pickup hub</span>
+                            <div id="clpHomeHub"></div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-12 col-sm-6">
+                                <label for="txtHomePickup" class="rn-form-label" id="lblHomePickup">Pickup</label>
+                                <input id="txtHomePickup" class="w-100" />
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label for="txtHomeReturn" class="rn-form-label" id="lblHomeReturn">Return</label>
+                                <input id="txtHomeReturn" class="w-100" />
+                            </div>
+                        </div>
+
+                        <div class="rn-ticket-perforation my-1"></div>
+
+                        <button type="button" id="btnHomeQuickSearch" class="btn-rn-primary w-100">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <span>Search Available Fleet</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container-editorial">
+    <div class="road-line-divider"></div>
+</div>
+
+<section class="container-editorial py-3 py-md-4 gsap-scroll-reveal" aria-labelledby="lblCategoriesHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <span class="rn-spec-chip mb-1">Five Curated Fleet Tiers</span>
+            <h2 class="mb-0" id="lblCategoriesHeading">Choose a Category for Your Journey</h2>
+        </div>
+        <a href="/Catalog/Index" class="btn-rn-outline" id="lnkAllCategories">View full catalog</a>
+    </div>
+    <div id="lstHomeCategories" class="row g-3 rn-snap-strip"></div>
+</section>
+
+<section class="container-editorial py-3 py-md-4 gsap-scroll-reveal" aria-labelledby="lblPopularHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <span class="rn-spec-chip mb-1">Live Redis Booking Leaderboard</span>
+            <h2 class="mb-0" id="lblPopularHeading">Most-Booked Gujarat Fleet Vehicles</h2>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <div class="rn-view-toggle" role="group" aria-label="Popular vehicles layout view">
+                <button type="button" class="rn-view-toggle-btn active" id="btnHomeViewGrid" aria-pressed="true" title="Compact Grid View">
+                    <i class="bi bi-grid-fill" aria-hidden="true"></i><span>Grid</span>
+                </button>
+                <button type="button" class="rn-view-toggle-btn" id="btnHomeViewList" aria-pressed="false" title="Detailed List View">
+                    <i class="bi bi-view-stacked" aria-hidden="true"></i><span>List</span>
+                </button>
+            </div>
+            <a href="/Catalog/Index" class="btn-rn-outline" id="lnkAllPopular">Compare all 40 cars</a>
+        </div>
+    </div>
+    <div id="lstHomePopularVehicles" class="row g-3 rn-vehicle-grid-container rn-mode-grid"></div>
+</section>
+
+<div class="container-editorial">
+    <div class="road-line-divider"></div>
+</div>
+
+<section class="container-editorial py-3 py-md-4 gsap-scroll-reveal" aria-labelledby="lblHowItWorksHeading">
+    <div class="text-center mb-3 mb-md-4">
+        <span class="rn-badge rn-badge-primary mb-2">Zero Friction Mobility</span>
+        <h2 class="mb-1" id="lblHowItWorksHeading">Book in Three Clear Steps</h2>
+        <p class="text-muted-ink small mb-0">Built on PostgreSQL zero-overlap scheduling and 10-minute checkout holds.</p>
+    </div>
+
+    <div class="row g-3 mb-4 rn-snap-strip">
+        <div class="col-12 col-md-4">
+            <div class="rn-card p-3 p-md-4 h-100">
+                <span class="rn-wizard-step-num mb-2">1</span>
+                <h3 class="h5 mb-2">Search &amp; Calculate Live GST</h3>
+                <p class="small text-muted-ink mb-0">
+                    Filter by city hub, transmission, powertrain, and budget with typo-tolerant Elasticsearch search and instant hourly, daily, or weekly GST breakdowns.
+                </p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="rn-card p-3 p-md-4 h-100">
+                <span class="rn-wizard-step-num mb-2">2</span>
+                <h3 class="h5 mb-2">Lock Your Slot &amp; Pay Securely</h3>
+                <p class="small text-muted-ink mb-0">
+                    Hold your chosen vehicle exclusively for 10 minutes during checkout and confirm via UPI, Luhn-verified Card, or RideNow Mobility Wallet.
+                </p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="rn-card p-3 p-md-4 h-100">
+                <span class="rn-wizard-step-num mb-2">3</span>
+                <h3 class="h5 mb-2">Pick Up &amp; Drive Across Gujarat</h3>
+                <p class="small text-muted-ink mb-0">
+                    Complete a fast Check-Out inspection at any of our 10 Gujarat hubs and download your Rule-46 compliant GST tax invoice anytime.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <span class="rn-spec-chip mb-1">Verified Post-Trip Reviews</span>
+            <h2 class="h3 mb-0" id="lblTestimonialsHeading">What Gujarat Drivers Say</h2>
+        </div>
+    </div>
+    <div id="lstHomeTestimonials" class="row g-3 rn-snap-strip"></div>
+</section>
+
+@section Scripts {
+    <script src="~/js/HomePage.js" defer="defer"></script>
+}

@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Notification & Alert Center";
+}
+
+<section class="container-editorial py-2 py-md-4" aria-labelledby="lblNotificationHeading">
+    <div class="row g-2 g-md-3 align-items-end justify-content-between mb-3">
+        <div class="col-12 col-md-6">
+            <span class="rn-badge rn-badge-primary mb-1">
+                <i class="bi bi-bell-fill" aria-hidden="true"></i> RabbitMQ Event Pipeline
+            </span>
+            <h1 class="h2 mb-0" id="lblNotificationHeading">Notification &amp; Alert Center</h1>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="row g-2 align-items-center justify-content-md-end">
+                <div class="col-12 col-sm-6 col-lg-5">
+                    <label for="cmbNotifFilter" class="visually-hidden">Filter notifications</label>
+                    <input id="cmbNotifFilter" class="w-100" />
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto d-grid">
+                    <button type="button" id="btnRefreshNotifications" class="btn-rn-outline w-100">
+                        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto d-grid">
+                    <button type="button" id="btnMarkAllRead" class="btn-rn-primary w-100">
+                        <i class="bi bi-check2-all" aria-hidden="true"></i>
+                        <span>Mark all read</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lblNotificationAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+    <div id="lblNotificationEmpty" class="rn-card p-4 p-md-5 text-center d-none">
+        <i class="bi bi-bell-slash fs-1 text-muted-ink mb-2 d-block" aria-hidden="true"></i>
+        <h2 class="h4 mb-2">You are all caught up</h2>
+        <p class="text-muted-ink mb-3">
+            No notifications match this filter right now. Booking confirmations, GST receipts, maintenance alerts, and security notices appear here in real time.
+        </p>
+        <a href="/Catalog/Index" class="btn-rn-outline" id="lnkNotifExploreCatalog">Explore Fleet Catalog</a>
+    </div>
+
+    <div id="lstNotificationCards" class="d-grid gap-2 gap-md-3" aria-live="polite"></div>
+
+    <div id="lstNotificationPager" class="d-flex flex-wrap justify-content-between align-items-center mt-3 mt-md-4 gap-2">
+        <span id="lblNotifPageInfo" class="small text-muted-ink"></span>
+        <div class="d-flex gap-2">
+            <button type="button" id="btnPrevNotif" class="btn-rn-outline" disabled="disabled">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i><span>Previous</span>
+            </button>
+            <button type="button" id="btnNextNotif" class="btn-rn-outline" disabled="disabled">
+                <span>Next</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/NotificationPage.js" defer="defer"></script>
+}
